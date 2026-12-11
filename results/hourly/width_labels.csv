@@ -1,0 +1,17 @@
+split,interval,count,changed,fixed_zero,adaptive_zero
+validation,4196.0–5514.4,117,0,0,0
+validation,5514.4–6832.8,616,0,0,0
+validation,6832.8–8151.2,638,1,0,0
+validation,8151.2–9469.6,519,2,0,0
+validation,9469.6–10788.0,269,3,0,0
+validation,Below U,0,0,0,0
+validation,Above U,1,0,0,0
+validation,All,2160,6,0,0
+test,4196.0–5517.4,395,1,0,0
+test,5517.4–6838.8,1347,3,0,0
+test,6838.8–8160.2,1265,0,0,0
+test,8160.2–9481.6,995,0,0,0
+test,9481.6–10803.0,342,4,0,0
+test,Below U,0,0,0,0
+test,Above U,0,0,0,0
+test,All,4344,8,0,0

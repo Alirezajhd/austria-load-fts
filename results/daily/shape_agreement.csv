@@ -1,0 +1,13 @@
+split,left,right,fit_changed,target_changed
+validation,Triangular,Trapezoidal,0,0
+validation,Triangular,Gaussian,0,0
+validation,Triangular,Bell-shaped,0,0
+validation,Trapezoidal,Gaussian,0,0
+validation,Trapezoidal,Bell-shaped,0,0
+validation,Gaussian,Bell-shaped,0,0
+test,Triangular,Trapezoidal,0,0
+test,Triangular,Gaussian,0,0
+test,Triangular,Bell-shaped,0,0
+test,Trapezoidal,Gaussian,0,0
+test,Trapezoidal,Bell-shaped,0,0
+test,Gaussian,Bell-shaped,0,0

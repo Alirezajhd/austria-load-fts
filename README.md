@@ -1,0 +1,53 @@
+# Fuzzy Time Series Forecasting — Austrian electricity load
+
+The current submission uses a chronological validation holdout. Earlier scripts
+and their outputs remain locally available as historical experiments.
+
+## Input and dependencies
+
+Use Python 3.10+ and the libraries in requirements.txt. The Persian report
+uses XeLaTeX, latexmk, xepersian, Tahoma (regular and bold), and Latin Modern
+Roman. Install Perl if required by the local latexmk installation.
+
+| Resolution | Training CSV | Test CSV |
+|---|---|---|
+| Hourly | dataset/austria_load_hourly_train.csv | dataset/austria_load_hourly_test.csv |
+| Daily | dataset/austria_load_daily_train.csv | dataset/austria_load_daily_test.csv |
+
+Place the unmodified assignment data at these paths. The raw files are excluded
+from Git and the archive because redistribution permission was not established.
+
+## Run from the project directory
+
+~~~sh
+python -m pip install -r requirements.txt
+python fts_experiment.py --resolution hourly
+python fts_experiment.py --resolution daily
+python make_report.py
+latexmk -xelatex -cd report/main.tex
+python make_submission.py
+~~~
+
+For a single invocation that freezes both series before evaluating either test:
+
+~~~sh
+python fts_experiment.py --resolution both
+~~~
+
+The last 90 calendar days of official training are held out for validation.
+The grids, seed, order of methods, and tie-breaking are specified in fts_experiment.py.
+
+## Outputs
+
+- results/hourly/ and results/daily/: full experiment CSVs, three- and six-row
+  summaries per split, frozen selection, width and membership diagnostics,
+  selected rules and test forecasts.
+- report/main.tex: Persian report. Generated tables and figures are stored
+  under report/generated/ and report/figures/.
+- report/main.pdf: final compiled report.
+- Firstname_Lastname_StdNumber.zip: submission archive. Replace the three
+  placeholders with your own details for upload.
+
+In the results, fallback_pct counts missing requested-order rules. terminal_count
+counts observations with no matched rule at any order. The selected_on_validation
+flag is carried into test rows and does not indicate the lowest test error.

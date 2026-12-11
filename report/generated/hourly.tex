@@ -1,0 +1,401 @@
+\section{نتایج سری ساعتی}
+
+در اعتبارسنجی، برازش روی \en{24144} مشاهده از \en{2016-01-01 00:00:00} تا \en{2018-10-02 23:00:00} انجام شد. بازهٔ هدف \en{2018-10-03 00:00:00} تا \en{2018-12-31 23:00:00} با \en{2160} مشاهده بود.
+
+در تست، برازش روی \en{26304} مشاهده از \en{2016-01-01 00:00:00} تا \en{2018-12-31 23:00:00} انجام شد. بازهٔ هدف \en{2019-01-01 00:00:00} تا \en{2019-06-30 23:00:00} با \en{4344} مشاهده بود.
+
+\(\star\) انتخاب اعتبارسنجی را در هر دو جدول نشان می‌دهد. \en{FB} نرخ fallback است. تغییر با علامت مثبت به معنی افزایش خطاست.
+
+جدول~\ref{tab:hourly:baseline:validation} نتیجهٔ اعتبارسنجی برای خط پایهٔ تنظیم‌شده را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{خط پایهٔ تنظیم‌شده در اعتبارسنجی، سری ساعتی}\label{tab:hourly:baseline:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:baseline:test} نتیجهٔ تست برای خط پایهٔ تنظیم‌شده را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{خط پایهٔ تنظیم‌شده در تست، سری ساعتی}\label{tab:hourly:baseline:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول کامل هر ۴۲ ترکیب در پیوست CSV آمده است. نقشهٔ شبکه در شکل~\ref{fig:hourly:grid} دیده می‌شود.
+
+جدول~\ref{tab:hourly:partition:validation} نتیجهٔ اعتبارسنجی برای پارتیشن را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{پارتیشن در اعتبارسنجی، سری ساعتی}\label{tab:hourly:partition:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\shortstack{\en{Equal-Frequency / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9730} & \en{230.41} & \en{166.60} & \en{2.18} & \en{34.54}\\
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62}\\
+\shortstack{\en{FCM / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9759} & \en{217.79} & \en{156.83} & \en{2.09} & \en{28.61}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:partition:test} نتیجهٔ تست برای پارتیشن را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{پارتیشن در تست، سری ساعتی}\label{tab:hourly:partition:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\shortstack{\en{Equal-Frequency / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9807} & \en{193.97} & \en{139.64} & \en{1.94} & \en{24.93}\\
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
+\shortstack{\en{FCM / Triangular}\\\en{Fixed}} & \en{5} & \en{30} & \en{0.9838} & \en{178.03} & \en{128.28} & \en{1.78} & \en{17.20}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی \en{R2} \en{0.0004} افزایش، \en{RMSE} \en{1.68} مگاوات کاهش، \en{MAE} \en{5.94} مگاوات کاهش، \en{MAPE} \en{0.11} واحد درصد کاهش، \en{Fallback} \en{6.90} واحد درصد افزایش و در تست \en{R2} \en{0.0008} کاهش، \en{RMSE} \en{4.36} مگاوات افزایش، \en{MAE} \en{0.87} مگاوات افزایش، \en{MAPE} \en{0.01} واحد درصد افزایش، \en{Fallback} \en{9.90} واحد درصد افزایش. جهت یا وجود تغییر خطا در تست با اعتبارسنجی فرق داشت.
+
+جدول~\ref{tab:hourly:shape:validation} نتیجهٔ اعتبارسنجی برای شکل عضویت را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{شکل عضویت در اعتبارسنجی، سری ساعتی}\label{tab:hourly:shape:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\shortstack{\en{Equal-Width / Trapezoidal}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\shortstack{\en{Equal-Width / Gaussian}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\shortstack{\en{Equal-Width / Bell-shaped}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:shape:test} نتیجهٔ تست برای شکل عضویت را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{شکل عضویت در تست، سری ساعتی}\label{tab:hourly:shape:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\shortstack{\en{Equal-Width / Trapezoidal}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\shortstack{\en{Equal-Width / Gaussian}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\shortstack{\en{Equal-Width / Bell-shaped}\\شکل‌ویژه} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+
+جمع اختلاف برچسب میان شش زوج شکل در هر دو برازش \en{0} و در دو بازهٔ هدف \en{0} بود.
+
+جدول~\ref{tab:hourly:width:validation} نتیجهٔ اعتبارسنجی برای عرض مثلث را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{عرض مثلث در اعتبارسنجی، سری ساعتی}\label{tab:hourly:width:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} & \en{5} & \en{30} & \en{0.9775} & \en{210.43} & \en{154.88} & \en{2.09} & \en{19.63}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:width:test} نتیجهٔ تست برای عرض مثلث را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{عرض مثلث در تست، سری ساعتی}\label{tab:hourly:width:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} & \en{5} & \en{30} & \en{0.9829} & \en{182.94} & \en{132.74} & \en{1.85} & \en{10.01}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+
+اثر عرض داده‌محور در اعتبارسنجی نسبت به ثابت شامل \en{R2} \en{0.0002} کاهش، \en{RMSE} \en{0.78} مگاوات افزایش، \en{MAE} \en{0.44} مگاوات افزایش، \en{MAPE} \en{0.01} واحد درصد افزایش، \en{Fallback} \en{0.09} واحد درصد کاهش بود.
+
+اثر عرض داده‌محور در تست نسبت به ثابت شامل \en{R2} \en{0.0001} افزایش، \en{RMSE} \en{0.52} مگاوات کاهش، \en{MAE} \en{0.26} مگاوات کاهش، \en{MAPE} \en{0.00} واحد درصد کاهش، \en{Fallback} \en{0.02} واحد درصد کاهش بود.
+
+جدول~\ref{tab:hourly:combined_fixed:validation} نتیجهٔ اعتبارسنجی برای ترکیب با تنظیم پایه را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{ترکیب با تنظیم پایه در اعتبارسنجی، سری ساعتی}\label{tab:hourly:combined_fixed:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:combined_fixed:test} نتیجهٔ تست برای ترکیب با تنظیم پایه را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{ترکیب با تنظیم پایه در تست، سری ساعتی}\label{tab:hourly:combined_fixed:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی \en{R2} \en{0.0004} افزایش، \en{RMSE} \en{1.68} مگاوات کاهش، \en{MAE} \en{5.94} مگاوات کاهش، \en{MAPE} \en{0.11} واحد درصد کاهش، \en{Fallback} \en{6.90} واحد درصد افزایش و در تست \en{R2} \en{0.0008} کاهش، \en{RMSE} \en{4.36} مگاوات افزایش، \en{MAE} \en{0.87} مگاوات افزایش، \en{MAPE} \en{0.01} واحد درصد افزایش، \en{Fallback} \en{9.90} واحد درصد افزایش. جهت یا وجود تغییر خطا در تست با اعتبارسنجی فرق داشت.
+
+جدول~\ref{tab:hourly:combined_tuned:validation} نتیجهٔ اعتبارسنجی برای ترکیب بازتنظیم‌شده را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{ترکیب بازتنظیم‌شده در اعتبارسنجی، سری ساعتی}\label{tab:hourly:combined_tuned:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:combined_tuned:test} نتیجهٔ تست برای ترکیب بازتنظیم‌شده را نشان می‌دهد.
+
+\begin{resulttable}
+\caption{ترکیب بازتنظیم‌شده در تست، سری ساعتی}\label{tab:hourly:combined_tuned:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+در مقایسه با ترکیب با تنظیم پایه، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+
+جدول~\ref{tab:hourly:summary:validation} شش انتخاب اعتبارسنجی را در اعتبارسنجی کنار هم قرار می‌دهد.
+
+\begin{resulttable}
+\caption{جمع‌بندی شش مرحله در اعتبارسنجی}\label{tab:hourly:summary:validation}\par\smallskip
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & تغییر مگاوات & تغییر درصد\\
+\midrule
+\shortstack{خط پایهٔ تنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72} & \en{+0.00} & \en{+0.00}\\
+\shortstack{پارتیشن\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62} & \en{-1.68} & \en{-0.80}\\
+\shortstack{شکل عضویت\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72} & \en{+0.00} & \en{+0.00}\\
+\shortstack{عرض مثلث\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72} & \en{+0.00} & \en{+0.00}\\
+\shortstack{ترکیب با تنظیم پایه\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62} & \en{-1.68} & \en{-0.80}\\
+\shortstack{ترکیب بازتنظیم‌شده\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62} & \en{-1.68} & \en{-0.80}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+تفاوت تنظیم مجدد با حالت ثابت در این سری شامل هر پنج مقدار در دقت گزارش یکسان‌اند بود.
+
+جدول~\ref{tab:hourly:summary:test} شش انتخاب اعتبارسنجی را در تست کنار هم قرار می‌دهد.
+
+\begin{resulttable}
+\caption{جمع‌بندی شش مرحله در تست}\label{tab:hourly:summary:test}\par\smallskip
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & تغییر مگاوات & تغییر درصد\\
+\midrule
+\shortstack{خط پایهٔ تنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04} & \en{+0.00} & \en{+0.00}\\
+\shortstack{پارتیشن\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94} & \en{+4.36} & \en{+2.38}\\
+\shortstack{شکل عضویت\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04} & \en{+0.00} & \en{+0.00}\\
+\shortstack{عرض مثلث\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04} & \en{+0.00} & \en{+0.00}\\
+\shortstack{ترکیب با تنظیم پایه\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94} & \en{+4.36} & \en{+2.38}\\
+\shortstack{ترکیب بازتنظیم‌شده\\\shortstack{\en{K-Means / Triangular}\\\en{Fixed}}} & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94} & \en{+4.36} & \en{+2.38}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+تفاوت تنظیم مجدد با حالت ثابت در این سری شامل هر پنج مقدار در دقت گزارش یکسان‌اند بود.
+
+در جدول~\ref{tab:hourly:ablation:validation} هر جزء تغییرکرده جداگانه به مقدار پایه برگردانده شد.
+
+\begin{resulttable}
+\caption{حذف مؤلفه در اعتبارسنجی با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:hourly:ablation:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9780} & \en{207.98} & \en{148.49} & \en{1.98} & \en{26.62}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+نتیجهٔ بازگشت به پایه شامل \en{R2} \en{0.0004} کاهش، \en{RMSE} \en{1.68} مگاوات افزایش، \en{MAE} \en{5.94} مگاوات افزایش، \en{MAPE} \en{0.11} واحد درصد افزایش، \en{Fallback} \en{6.90} واحد درصد کاهش بود.
+
+در جدول~\ref{tab:hourly:ablation:test} هر جزء تغییرکرده جداگانه به مقدار پایه برگردانده شد.
+
+\begin{resulttable}
+\caption{حذف مؤلفه در تست با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:hourly:ablation:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+نتیجهٔ بازگشت به پایه شامل \en{R2} \en{0.0008} افزایش، \en{RMSE} \en{4.36} مگاوات کاهش، \en{MAE} \en{0.87} مگاوات کاهش، \en{MAPE} \en{0.01} واحد درصد کاهش، \en{Fallback} \en{9.90} واحد درصد کاهش بود.
+
+\subsection{مقایسهٔ \en{FOFTS} و \en{HOFTS}}
+
+جدول~\ref{tab:hourly:order:validation} مقایسهٔ بهترین دو خانوادهٔ خط پایه در اعتبارسنجی است.
+
+\begin{resulttable}
+\caption{بهترین مرتبهٔ اول و بالاتر در اعتبارسنجی}\label{tab:hourly:order:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{1} & \en{30} & \en{0.9225} & \en{390.42} & \en{294.75} & \en{3.96} & \en{0.00}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9776} & \en{209.66} & \en{154.43} & \en{2.09} & \en{19.72}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+تغییر با مرتبهٔ بالاتر شامل \en{R2} \en{0.0552} افزایش، \en{RMSE} \en{180.77} مگاوات کاهش، \en{MAE} \en{140.31} مگاوات کاهش، \en{MAPE} \en{1.87} واحد درصد کاهش، \en{Fallback} \en{19.72} واحد درصد افزایش بود.
+
+جدول~\ref{tab:hourly:order:test} مقایسهٔ بهترین دو خانوادهٔ خط پایه در تست است.
+
+\begin{resulttable}
+\caption{بهترین مرتبهٔ اول و بالاتر در تست}\label{tab:hourly:order:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+\midrule
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{1} & \en{30} & \en{0.9306} & \en{368.19} & \en{270.53} & \en{3.76} & \en{0.00}\\
+\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{5} & \en{30} & \en{0.9828} & \en{183.45} & \en{133.00} & \en{1.86} & \en{10.04}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+تغییر با مرتبهٔ بالاتر شامل \en{R2} \en{0.0522} افزایش، \en{RMSE} \en{184.73} مگاوات کاهش، \en{MAE} \en{137.53} مگاوات کاهش، \en{MAPE} \en{1.91} واحد درصد کاهش، \en{Fallback} \en{10.04} واحد درصد افزایش بود.
+
+\subsection{تشخیص اثر عرض داده‌محور}
+
+جدول~\ref{tab:hourly:labels:validation} تغییر برچسب و پوشش را در اعتبارسنجی بر حسب بازهٔ بار نشان می‌دهد.
+
+\begin{resulttable}
+\caption{برچسب و پوشش در اعتبارسنجی}\label{tab:hourly:labels:validation}\par\smallskip
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+بازهٔ بار & تعداد & تغییر & درصد & صفر ثابت & صفر داده‌محور\\
+\midrule
+\en{4196.0–5514.4} & \en{117} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+\en{5514.4–6832.8} & \en{616} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+\en{6832.8–8151.2} & \en{638} & \en{1} & \en{0.16} & \en{0} & \en{0}\\
+\en{8151.2–9469.6} & \en{519} & \en{2} & \en{0.39} & \en{0} & \en{0}\\
+\en{9469.6–10788.0} & \en{269} & \en{3} & \en{1.12} & \en{0} & \en{0}\\
+\en{Below U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
+\en{Above U} & \en{1} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+\en{All} & \en{2160} & \en{6} & \en{0.28} & \en{0} & \en{0}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:windows:validation} خطا را روی همان پنجره‌ها در اعتبارسنجی مقایسه می‌کند.
+
+\begin{resulttable}
+\caption{خطای پنجره‌ها در اعتبارسنجی، بر حسب مگاوات}\label{tab:hourly:windows:validation}\par\smallskip
+\begin{tabular}{@{}rccc@{}}
+\toprule
+وضعیت قاعدهٔ اصلی & تعداد & عرض ثابت & عرض داده‌محور\\
+\midrule
+هردو قاعده داشتند & \en{1728} & \en{200.53} & \en{200.81}\\
+فقط ثابت عقب‌گرد کرد & \en{8} & \en{219.16} & \en{193.99}\\
+فقط داده‌محور عقب‌گرد کرد & \en{6} & \en{112.59} & \en{106.55}\\
+هردو عقب‌گرد کردند & \en{418} & \en{244.55} & \en{247.47}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:labels:test} تغییر برچسب و پوشش را در تست بر حسب بازهٔ بار نشان می‌دهد.
+
+\begin{resulttable}
+\caption{برچسب و پوشش در تست}\label{tab:hourly:labels:test}\par\smallskip
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+بازهٔ بار & تعداد & تغییر & درصد & صفر ثابت & صفر داده‌محور\\
+\midrule
+\en{4196.0–5517.4} & \en{395} & \en{1} & \en{0.25} & \en{0} & \en{0}\\
+\en{5517.4–6838.8} & \en{1347} & \en{3} & \en{0.22} & \en{0} & \en{0}\\
+\en{6838.8–8160.2} & \en{1265} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+\en{8160.2–9481.6} & \en{995} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+\en{9481.6–10803.0} & \en{342} & \en{4} & \en{1.17} & \en{0} & \en{0}\\
+\en{Below U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
+\en{Above U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
+\en{All} & \en{4344} & \en{8} & \en{0.18} & \en{0} & \en{0}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+جدول~\ref{tab:hourly:windows:test} خطا را روی همان پنجره‌ها در تست مقایسه می‌کند.
+
+\begin{resulttable}
+\caption{خطای پنجره‌ها در تست، بر حسب مگاوات}\label{tab:hourly:windows:test}\par\smallskip
+\begin{tabular}{@{}rccc@{}}
+\toprule
+وضعیت قاعدهٔ اصلی & تعداد & عرض ثابت & عرض داده‌محور\\
+\midrule
+هردو قاعده داشتند & \en{3893} & \en{177.70} & \en{177.37}\\
+فقط ثابت عقب‌گرد کرد & \en{16} & \en{297.86} & \en{163.46}\\
+فقط داده‌محور عقب‌گرد کرد & \en{15} & \en{245.28} & \en{296.21}\\
+هردو عقب‌گرد کردند & \en{420} & \en{223.35} & \en{224.43}\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+تفاوت خطای گروهی حتی در پنجره‌های دارای قاعده در هر دو مدل می‌تواند با تغییر برچسب ورودی یا تغییر فراوانی پیامدهای یادگرفته‌شده سازگار باشد. تعداد عضویت‌های صفر و نرخ عقب‌گرد اندازه‌گیری شده‌اند. این گروه‌بندی اثر علّی هریک را جداگانه تخمین نمی‌زند.
+
+در اعتبارسنجی ساعتی هیچ مقدار داخل بازه همهٔ عضویت‌ها را صفر نکرد. تغییرهای برچسب در سه بازهٔ بالایی بار دیده شدند. خطای داده‌محور در گروهی که هر دو مدل عقب‌گرد کردند افزایش یافت.
+
+شکل~\ref{fig:hourly:pred} بار واقعی و پیش‌بینی مدل منتخب در تست را نشان می‌دهد.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/hourly_predictions.png}
+\caption{بار واقعی و پیش‌بینی مدل منتخب در تست}\label{fig:hourly:pred}\end{figure}
+
+شکل~\ref{fig:hourly:grid} نقشهٔ خطای شبکه و انتخاب اعتبارسنجی با کادر قرمز را نشان می‌دهد.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/hourly_grid.png}
+\caption{نقشهٔ خطای شبکه و انتخاب اعتبارسنجی با کادر قرمز}\label{fig:hourly:grid}\end{figure}
+
+شکل~\ref{fig:hourly:mf} توابع عضویت مدل منتخب پس از برازش مجدد را نشان می‌دهد.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/hourly_membership.png}
+\caption{توابع عضویت مدل منتخب پس از برازش مجدد}\label{fig:hourly:mf}\end{figure}
+
+شکل~\ref{fig:hourly:zoom} نمای دو هفتهٔ نخست تست ساعتی را نشان می‌دهد.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.94\linewidth]{figures/hourly_zoom.png}
+\caption{نمای دو هفتهٔ نخست تست ساعتی}\label{fig:hourly:zoom}\end{figure}
+
+\clearpage
