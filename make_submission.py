@@ -5,17 +5,20 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parent
 FILES = [ROOT / name for name in (
     "README.md", "requirements.txt", "fts_experiment.py",
-    "make_report.py", "make_submission.py", "report/main.tex",
+    "make_report.py", "make_english_report.py", "make_submission.py",
+    "report/main.tex", "report/english.tex",
 )]
 FILES.extend((ROOT / "results").glob("*/*.csv"))
 FILES.extend((ROOT / "results").glob("*/*.json"))
 FILES.extend((ROOT / "report/generated").glob("*.tex"))
+FILES.extend((ROOT / "report/generated_english").glob("*.tex"))
 FILES.extend((ROOT / "report/figures").glob("*.png"))
-pdf = ROOT / "report/main.pdf"
-if pdf.is_file():
-    FILES.append(pdf)
-else:
-    print("report/main.pdf is missing. Packaging source and results.")
+for filename in ("main.pdf", "english.pdf"):
+    pdf = ROOT / "report" / filename
+    if pdf.is_file():
+        FILES.append(pdf)
+    else:
+        print(f"report/{filename} is missing. Packaging its source.")
 archive = ROOT / "Firstname_Lastname_StdNumber.zip"
 temporary = archive.with_suffix(".tmp.zip")
 with ZipFile(temporary, "w", ZIP_DEFLATED) as zip_file:

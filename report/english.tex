@@ -1,0 +1,119 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=16mm]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{4pt}
+\emergencystretch=2em
+\makeatletter
+\newenvironment{resulttable}{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}%
+  \centering\small\def\@captype{table}}%
+  {\end{minipage}\par\smallskip}
+\makeatother
+\title{Fuzzy Time Series Forecasting of Austrian Electricity Load}
+\author{Fuzzy Logic Project 1}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Executive summary}
+\input{generated_english/overview}
+
+\section{Methodology}
+\subsection{Data and evaluation}
+The official chronological train and test splits were preserved. The last 90
+calendar days of official training, 3 October through 31 December 2018, were
+held out for validation. Each resolution was selected independently. A one-step
+forecast uses only preceding observed loads, including actual observations from
+before the start of the evaluation period to seed its first window. Every
+configuration for a resolution is scored on the same target timestamps.
+Timestamps determine chronology. Load is the only forecasting variable.
+
+All model components are fitted on the training portion of the corresponding
+run. Validation RMSE determines the selection, with validation MAE as the first
+tie breaker. Both are rounded to nine decimal places for ranking. Remaining
+ties use smaller \(k\), then smaller \(n\), then method order: Equal-Width,
+Equal-Frequency, K-Means, FCM; Triangular, Trapezoidal, Gaussian, Bell-shaped;
+Fixed, Data-based. Both resolution selections were frozen before official test
+evaluation, when configurations were refitted on all official training data.
+
+\subsection{Partitioning and membership functions}
+The universe \(U=[\min(\mathrm{train}),\max(\mathrm{train})]\) is fitted
+independently for each run. Equal-Width places the first and last of \(n\)
+centers at the boundaries, with spacing \(d=(\max U-\min U)/(n-1)\).
+The baseline triangles have half-width \(d\) on each side. Between two
+adjacent centers, at least one baseline membership is at least \(0.5\).
+In the partitioning comparison, the common width rule sets each side's
+half-width to the distance to the adjacent center on that side. The outer
+side uses the nearest spacing and an edge shoulder. Equal-Frequency uses
+the midpoint quantile of each equal-frequency group. K-Means iterates
+nearest-center assignment and mean updates. FCM uses normalized inverse squared
+distances as memberships and squares the memberships to weight center updates
+(\(m=2\)). Both clustering methods use stratified quantile initialization with
+seed 42, stop at a maximum center movement below \(10^{-4}\) MW or after
+300 iterations, and sort the learned centers. Duplicate centers are removed
+and filled with distinct training values farthest from the nearest current center.
+
+With \(z\) denoting absolute distance from the center divided by the half-width
+on the relevant side, the four shape functions are
+\[
+\begin{aligned}
+ \mathrm{Triangular}:&\quad \max(0,1-z),&
+ \mathrm{Trapezoidal}:&\quad \min(1,\max(0,(0.85-z)/0.70)),\\
+ \mathrm{Gaussian}:&\quad e^{-4\ln(2)z^2},&
+ \mathrm{Bell\text{-}shaped}:&\quad (1+(2z)^4)^{-1}.
+\end{aligned}
+\]
+All four shapes have membership \(0.5\) at \(z=0.5\). The shape comparison uses
+the baseline centers and the same half-membership distance.
+The data-based triangular half-width reproduces the earlier implementation:
+\(\max(2\sigma_j,d/4)\), where \(\sigma_j\) is the population standard
+deviation of training observations provisionally assigned to their nearest
+center \(j\). Empty and singleton groups use zero deviation. Each observation
+takes its maximum-membership label. A tie takes the lower-index center. If
+all memberships are zero inside \(U\), the nearest center is used and the
+event is recorded. An observation outside \(U\) receives the boundary label.
+
+\subsection{Rules, defuzzification, and fallback}
+For each order \(h\) from 1 to \(k\), successive training labels are scanned to
+build a dictionary keyed by a tuple of \(h\) antecedent labels. Each entry
+counts the consequent labels. The forecast is the frequency-weighted average
+of the consequent centers. For example, three transitions to a center at
+6,000 MW and one to a center at 8,000 MW give 6,500 MW.
+FOFTS uses a single lag, whereas HOFTS uses a tuple of multiple lags.
+When the requested tuple is absent, the model checks shorter suffixes one
+order at a time. If none matches, it returns the last observed label's center.
+The fallback rate counts missing rules at the requested order, including
+successful backoff. Terminal cases are recorded separately in the CSV.
+
+\section{Experimental results}
+The baseline and the combined model each cover all 42 pairs of
+\(k\in\{1,2,3,4,5,10,15\}\) and \(n\in\{5,7,10,15,20,30\}\).
+The partition, shape, and width comparisons hold the selected baseline's
+\(k,n\) fixed. The combined model takes the compatible validation winners,
+using the width comparison only for a triangular shape. It is first evaluated
+with baseline \(k,n\), then retuned across the same grid.
+Stars mark validation selections, including in the accompanying test tables.
+RMSE and MAE are in MW. MAPE and FB (fallback rate) are percentages.
+A positive RMSE change means higher error.
+
+\input{generated_english/hourly}
+\input{generated_english/daily}
+
+\section{Conclusion}
+\input{generated_english/conclusion}
+
+\appendix
+\section{Full results and model artifacts}
+For each resolution, \texttt{results/} contains an \texttt{experiments.csv}
+with separate validation and test rows for every evaluated configuration.
+The \texttt{baseline} and \texttt{combined\_tuned} stages each contain 42
+rows per split. The \texttt{selected\_on\_validation} field marks frozen
+selections. The three- and six-stage summaries, coverage diagnostics,
+shape agreement, frozen configuration, and predictions are included
+in the same directory. The fitted centers and widths are in
+\texttt{selected\_model.json}; \texttt{selected\_rules.csv} exports all
+orders used by the selected model, with zero-based labels, frequencies,
+and forecasts. Membership plots appear in the results sections.
+\end{document}

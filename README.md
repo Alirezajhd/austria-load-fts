@@ -25,6 +25,8 @@ python fts_experiment.py --resolution hourly
 python fts_experiment.py --resolution daily
 python make_report.py
 latexmk -xelatex -cd report/main.tex
+python make_english_report.py
+latexmk -xelatex -cd report/english.tex
 python make_submission.py
 ~~~
 
@@ -44,7 +46,9 @@ The grids, seed, order of methods, and tie-breaking are specified in fts_experim
   selected rules and test forecasts.
 - report/main.tex: Persian report. Generated tables and figures are stored
   under report/generated/ and report/figures/.
-- report/main.pdf: final compiled report.
+- [Persian report (PDF)](report/main.pdf): final compiled report.
+- [English report (PDF)](report/english.pdf) and [LaTeX source](report/english.tex): English edition of the same
+  report. The generated tables are stored under report/generated_english/.
 - Firstname_Lastname_StdNumber.zip: submission archive. Replace the three
   placeholders with your own details for upload.
 

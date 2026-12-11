@@ -1,0 +1,396 @@
+\subsection{Daily series}
+
+Validation fit used 1,006 observations from 2016-01-01 00:00:00 to 2018-10-02 00:00:00. The target period contains 90 observations from 2018-10-03 00:00:00 to 2018-12-31 00:00:00.
+
+Test fit used 1,096 observations from 2016-01-01 00:00:00 to 2018-12-31 00:00:00. The target period contains 181 observations from 2019-01-01 00:00:00 to 2019-06-30 00:00:00.
+
+Table~\ref{tab:daily:baseline:validation} reports tuned baseline on validation.
+
+\begin{resulttable}
+\caption{Daily tuned baseline on validation.}\label{tab:daily:baseline:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:baseline:test} reports tuned baseline on test.
+
+\begin{resulttable}
+\caption{Daily tuned baseline on test.}\label{tab:daily:baseline:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+The complete grids are in the appendix CSVs and Figure~\ref{fig:daily_grid}.
+
+Table~\ref{tab:daily:partition:validation} reports partitioning on validation.
+
+\begin{resulttable}
+\caption{Daily partitioning on validation.}\label{tab:daily:partition:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\shortstack{Equal-Frequency / Triangular\\Fixed} & 3 & 10 & 0.3073 & 769.74 & 551.07 & 7.29 & 15.56\\
+\shortstack{K-Means / Triangular\\Fixed} & 3 & 10 & 0.5936 & 589.59 & 432.87 & 5.84 & 17.78\\
+\shortstack{FCM / Triangular\\Fixed} & 3 & 10 & 0.6332 & 560.17 & 405.80 & 5.46 & 15.56\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:partition:test} reports partitioning on test.
+
+\begin{resulttable}
+\caption{Daily partitioning on test.}\label{tab:daily:partition:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\shortstack{Equal-Frequency / Triangular\\Fixed} & 3 & 10 & 0.7016 & 535.27 & 378.70 & 5.36 & 8.29\\
+\shortstack{K-Means / Triangular\\Fixed} & 3 & 10 & 0.7855 & 453.84 & 318.05 & 4.59 & 3.87\\
+\shortstack{FCM / Triangular\\Fixed} & 3 & 10 & 0.6879 & 547.38 & 381.18 & 5.35 & 6.08\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Relative to the tuned baseline, the selected option had all reported metrics unchanged on validation and all reported metrics unchanged on test. The direction of the RMSE change was consistent across splits.
+
+Table~\ref{tab:daily:shape:validation} reports membership shape on validation.
+
+\begin{resulttable}
+\caption{Daily membership shape on validation.}\label{tab:daily:shape:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:shape:test} reports membership shape on test.
+
+\begin{resulttable}
+\caption{Daily membership shape on test.}\label{tab:daily:shape:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Relative to the tuned baseline, the selected option had all reported metrics unchanged on validation and all reported metrics unchanged on test. The direction of the RMSE change was consistent across splits.
+
+Across the six shape pairs and two fits, there were 0 training-label differences and 0 target-label differences. Equal crisp labels give equal rules and scores under this inference procedure.
+
+Table~\ref{tab:daily:width:validation} reports triangle width on validation.
+
+\begin{resulttable}
+\caption{Daily triangle width on validation.}\label{tab:daily:width:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:width:test} reports triangle width on test.
+
+\begin{resulttable}
+\caption{Daily triangle width on test.}\label{tab:daily:width:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Relative to the tuned baseline, the selected option had $R^2$ +0.0081, RMSE -6.66 MW, MAE -1.83 MW, MAPE -0.05 pp, FB -2.22 pp on validation and $R^2$ -0.0103, RMSE +8.94 MW, MAE +15.86 MW, MAPE +0.24 pp, FB +0.55 pp on test. The direction or presence of the RMSE change differed on test.
+
+On validation, data-based width versus fixed width gave $R^2$ +0.0081, RMSE -6.66 MW, MAE -1.83 MW, MAPE -0.05 pp, FB -2.22 pp.
+
+On test, data-based width versus fixed width gave $R^2$ -0.0103, RMSE +8.94 MW, MAE +15.86 MW, MAPE +0.24 pp, FB +0.55 pp.
+
+Table~\ref{tab:daily:combined_fixed:validation} reports combined at baseline settings on validation.
+
+\begin{resulttable}
+\caption{Daily combined at baseline settings on validation.}\label{tab:daily:combined_fixed:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:combined_fixed:test} reports combined at baseline settings on test.
+
+\begin{resulttable}
+\caption{Daily combined at baseline settings on test.}\label{tab:daily:combined_fixed:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Relative to the tuned baseline, the selected option had $R^2$ +0.0081, RMSE -6.66 MW, MAE -1.83 MW, MAPE -0.05 pp, FB -2.22 pp on validation and $R^2$ -0.0103, RMSE +8.94 MW, MAE +15.86 MW, MAPE +0.24 pp, FB +0.55 pp on test. The direction or presence of the RMSE change differed on test.
+
+Table~\ref{tab:daily:combined_tuned:validation} reports retuned combined on validation.
+
+\begin{resulttable}
+\caption{Daily retuned combined on validation.}\label{tab:daily:combined_tuned:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:combined_tuned:test} reports retuned combined on test.
+
+\begin{resulttable}
+\caption{Daily retuned combined on test.}\label{tab:daily:combined_tuned:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Relative to the combined at baseline settings, the selected option had all reported metrics unchanged on validation and all reported metrics unchanged on test. The direction of the RMSE change was consistent across splits.
+
+Table~\ref{tab:daily:summary:validation} summarizes the six stages on validation.
+
+\begin{resulttable}
+\caption{Daily six-stage summary on validation.}\label{tab:daily:summary:validation}\par\smallskip
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+\midrule
+\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+\shortstack{Partitioning\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+\shortstack{Triangle width\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+\shortstack{Combined at baseline settings\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+\shortstack{Retuned combined\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Retuning versus baseline settings gave all reported metrics unchanged.
+
+Table~\ref{tab:daily:summary:test} summarizes the six stages on test.
+
+\begin{resulttable}
+\caption{Daily six-stage summary on test.}\label{tab:daily:summary:test}\par\smallskip
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+\midrule
+\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+\shortstack{Partitioning\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+\shortstack{Triangle width\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+\shortstack{Combined at baseline settings\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+\shortstack{Retuned combined\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Retuning versus baseline settings gave all reported metrics unchanged.
+
+\subsubsection{Single-component ablation and forecast order}
+
+Table~\ref{tab:daily:ablation:validation} restores each changed component to its baseline value in turn at fixed \(k,n\) on validation.
+
+\begin{resulttable}
+\caption{Daily ablation on validation.}\label{tab:daily:ablation:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Restoring the baseline gave $R^2$ -0.0081, RMSE +6.66 MW, MAE +1.83 MW, MAPE +0.05 pp, FB +2.22 pp.
+
+Table~\ref{tab:daily:ablation:test} restores each changed component to its baseline value in turn at fixed \(k,n\) on test.
+
+\begin{resulttable}
+\caption{Daily ablation on test.}\label{tab:daily:ablation:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Restoring the baseline gave $R^2$ +0.0103, RMSE -8.94 MW, MAE -15.86 MW, MAPE -0.24 pp, FB -0.55 pp.
+
+Table~\ref{tab:daily:order:validation} compares tuned first- and higher-order baseline models on validation.
+
+\begin{resulttable}
+\caption{Daily FOFTS and HOFTS on validation.}\label{tab:daily:order:validation}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 5 & 0.4059 & 712.89 & 568.77 & 7.52 & 0.00\\
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+HOFTS relative to FOFTS gave $R^2$ +0.2737, RMSE -189.36 MW, MAE -178.47 MW, MAPE -2.23 pp, FB +8.89 pp.
+
+Table~\ref{tab:daily:order:test} compares tuned first- and higher-order baseline models on test.
+
+\begin{resulttable}
+\caption{Daily FOFTS and HOFTS on test.}\label{tab:daily:order:test}\par\smallskip
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+\midrule
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 5 & 0.4427 & 731.48 & 565.78 & 8.00 & 0.00\\
+\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+HOFTS relative to FOFTS gave $R^2$ +0.2455, RMSE -184.36 MW, MAE -208.58 MW, MAPE -2.93 pp, FB +4.42 pp.
+
+\subsubsection{Data-based width diagnostics}
+
+Table~\ref{tab:daily:labels:validation} counts changed labels and zero-membership observations on validation.
+
+\begin{resulttable}
+\caption{Daily coverage and label changes on validation.}\label{tab:daily:labels:validation}\par\smallskip
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+Load (MW) & Count & Changed & Changed (\%) & Fixed zero & Data-based zero\\
+\midrule
+5114.5–5991.1 & 3 & 0 & 0.00 & 0 & 0\\
+5991.1–6867.6 & 19 & 0 & 0.00 & 0 & 0\\
+6867.6–7744.1 & 35 & 0 & 0.00 & 0 & 0\\
+7744.1–8620.7 & 16 & 0 & 0.00 & 0 & 0\\
+8620.7–9497.2 & 17 & 1 & 5.88 & 0 & 0\\
+Below U & 0 & 0 & --- & 0 & 0\\
+Above U & 0 & 0 & --- & 0 & 0\\
+All & 90 & 1 & 1.11 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:windows:validation} compares RMSE on the same validation windows under both width choices.
+
+\begin{resulttable}
+\caption{Daily matched and fallback window RMSE on validation (MW).}\label{tab:daily:windows:validation}\par\smallskip
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Requested-order rule & Count & Fixed RMSE & Data-based RMSE\\
+\midrule
+Both matched & 80 & 485.13 & 485.15\\
+Fixed only fell back & 4 & 495.59 & 630.96\\
+Adaptive only fell back & 2 & 508.86 & 430.95\\
+Both fell back & 4 & 1041.62 & 901.59\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+On validation, 1 of 90 labels changed and 0 in-universe observations had zero membership in all data-based sets. Among the 80 windows with a rule for both models, RMSE moved from 485.13 to 485.15 MW.
+
+Table~\ref{tab:daily:labels:test} counts changed labels and zero-membership observations on test.
+
+\begin{resulttable}
+\caption{Daily coverage and label changes on test.}\label{tab:daily:labels:test}\par\smallskip
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+Load (MW) & Count & Changed & Changed (\%) & Fixed zero & Data-based zero\\
+\midrule
+5114.5–5991.1 & 26 & 1 & 3.85 & 0 & 1\\
+5991.1–6867.6 & 18 & 0 & 0.00 & 0 & 0\\
+6867.6–7744.1 & 72 & 5 & 6.94 & 0 & 0\\
+7744.1–8620.7 & 42 & 1 & 2.38 & 0 & 0\\
+8620.7–9497.2 & 23 & 1 & 4.35 & 0 & 0\\
+Below U & 0 & 0 & --- & 0 & 0\\
+Above U & 0 & 0 & --- & 0 & 0\\
+All & 181 & 8 & 4.42 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+Table~\ref{tab:daily:windows:test} compares RMSE on the same test windows under both width choices.
+
+\begin{resulttable}
+\caption{Daily matched and fallback window RMSE on test (MW).}\label{tab:daily:windows:test}\par\smallskip
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Requested-order rule & Count & Fixed RMSE & Data-based RMSE\\
+\midrule
+Both matched & 169 & 514.38 & 524.46\\
+Fixed only fell back & 3 & 970.78 & 469.13\\
+Adaptive only fell back & 4 & 239.12 & 799.85\\
+Both fell back & 5 & 1132.27 & 1119.05\\
+\bottomrule
+\end{tabular}
+\end{resulttable}
+
+On test, 8 of 181 labels changed and 1 in-universe observations had zero membership in all data-based sets. Among the 169 windows with a rule for both models, RMSE moved from 514.38 to 524.46 MW.
+
+The grouped errors can reflect changes to input labels and learned consequent frequencies. The window groups give descriptive evidence, with few observations in some groups.
+
+Figure~\ref{fig:daily_predictions} shows daily actual load and selected-model predictions on test.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.91\linewidth]{figures/daily_predictions.png}
+\caption{Daily actual load and selected-model predictions on test.}\label{fig:daily_predictions}\end{figure}
+
+Figure~\ref{fig:daily_grid} shows daily validation and test grids with the frozen choices outlined in red.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.91\linewidth]{figures/daily_grid.png}
+\caption{Daily validation and test grids with the frozen choices outlined in red.}\label{fig:daily_grid}\end{figure}
+
+Figure~\ref{fig:daily_membership} shows daily membership functions of the selected model refitted on full training.
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.91\linewidth]{figures/daily_membership.png}
+\caption{Daily membership functions of the selected model refitted on full training.}\label{fig:daily_membership}\end{figure}
+
+\clearpage
