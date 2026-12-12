@@ -14,6 +14,10 @@ STAGES = {
     "combined_fixed": "Combined at baseline settings",
     "combined_tuned": "Retuned combined",
 }
+SUMMARY_STAGES = STAGES | {
+    "partition": "Best partition", "shape": "Best shape", "width": "Best width",
+    "combined_fixed": "Combined (fixed)",
+}
 SPLITS = {"validation": "Validation", "test": "Test"}
 SCORE_HEADINGS = [r"$R^2$", "RMSE", "MAE", "MAPE", "FB"]
 
@@ -23,23 +27,22 @@ def fmt(value, digits=2):
 
 
 def score_table(frame, title, tag, summary=False):
-    headings = ["Model", "$k$", "$n$", *SCORE_HEADINGS]
+    headings = ["Partition", "Shape", "Width", "$k$", "$n$", *SCORE_HEADINGS]
     if summary:
-        headings += [r"$\Delta$ MW", r"$\Delta\%$"]
+        headings = ["Stage"] + headings + [r"$\Delta$ MW", r"$\Delta\%$"]
     rows = []
     for _, row in frame.iterrows():
-        width = row.width if row["shape"] == "Triangular" else "Shape-specific width"
-        line = f"{row.partition} / {row['shape']}"
-        if summary:
-            line = STAGES[row.stage] + r"\\" + line
-        method = r"\shortstack{" + line + r"\\" + width + "}"
+        width = row.width if row["shape"] == "Triangular" else "---"
+        partition = row.partition
         if not summary and row.selected_on_validation:
-            method += r"\(\star\)"
+            partition += r"\(\star\)"
         scores = [fmt(row[m], 4 if m == "R2" else 2) for m in METRICS]
+        values = [partition, row["shape"], width, str(row.k), str(row.n), *scores]
         if summary:
-            scores.extend(f"{row[m]:+.2f}" for m in ("delta_RMSE_MW", "delta_RMSE_pct"))
-        rows.append([method, str(row.k), str(row.n), *scores])
-    return table(title, tag, headings, rows)
+            values = [SUMMARY_STAGES[row.stage]] + values
+            values.extend(f"{row[m]:+.2f}" for m in ("delta_RMSE_MW", "delta_RMSE_pct"))
+        rows.append(values)
+    return table(title, tag, headings, rows, compact=True)
 
 
 def change(reference, row):

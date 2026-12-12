@@ -5,8 +5,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parent
 FILES = [ROOT / name for name in (
     "README.md", "requirements.txt", "fts_experiment.py",
-    "make_report.py", "make_english_report.py", "make_submission.py",
-    "report/main.tex", "report/english.tex",
+    "make_report.py", "make_english_report.py", "make_submission.py", "compare_ferrifuzz.py",
+    "report/main.tex", "report/english.tex", "report/ferrifuzz_fa.tex", "report/ferrifuzz_en.tex",
 )]
 FILES.extend((ROOT / "results").glob("*/*.csv"))
 FILES.extend((ROOT / "results").glob("*/*.json"))

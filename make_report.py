@@ -14,11 +14,14 @@ GENERATED = REPORT / "generated"
 FIGURES = REPORT / "figures"
 STAGES = {
     "baseline": "خط پایهٔ تنظیم‌شده",
-    "partition": "پارتیشن",
+    "partition": "پارتیشن‌بندی",
     "shape": "شکل عضویت",
     "width": "عرض مثلث",
     "combined_fixed": "ترکیب با تنظیم پایه",
     "combined_tuned": "ترکیب بازتنظیم‌شده",
+}
+SUMMARY_STAGES = STAGES | {
+    "partition": "افراز منتخب", "shape": "شکل منتخب", "width": "پهنای منتخب",
 }
 SPLITS = {"validation": "اعتبارسنجی", "test": "تست"}
 METRICS = ["R2", "RMSE", "MAE", "MAPE", "fallback_pct"]
@@ -32,19 +35,16 @@ def number(value, decimals=2):
     return en(f"{value:.{decimals}f}") if pd.notna(value) else "—"
 
 
-def table(title, tag, headings, rows):
+def table(title, tag, headings, rows, compact=False):
     lines = [r"\begin{resulttable}",
              rf"\caption{{{title}}}\label{{tab:{tag}}}\par\smallskip",
              r"\begin{tabular}{@{}r" + "c"*(len(headings)-1) + "@{}}",
              r"\toprule", " & ".join(headings) + r"\\", r"\midrule"]
+    if compact:
+        lines.insert(2, r"\setlength{\tabcolsep}{2.5pt}"
+                        r"\renewcommand{\arraystretch}{1.2}")
     lines += [" & ".join(r) + r"\\" for r in rows]
     return "\n".join(lines + [r"\bottomrule", r"\end{tabular}", r"\end{resulttable}"])
-
-
-def config(row):
-    text = en(f"{row.partition} / {row['shape']}")
-    width = en(row.width) if row["shape"] == "Triangular" else "شکل‌ویژه"
-    return r"\shortstack{" + text + r"\\" + width + "}"
 
 
 def scores(row):
@@ -52,22 +52,23 @@ def scores(row):
 
 
 def table_scores(frame, title, tag, summary=False):
-    headings = ["روش و تنظیم", en("k"), en("n"), en("R2"), en("RMSE"),
+    headings = ["افراز", "شکل", "پهنای مثلث", en("k"), en("n"), en("R2"), en("RMSE"),
                 en("MAE"), en("MAPE"), en("FB")]
     if summary:
-        headings += ["تغییر مگاوات", "تغییر درصد"]
+        headings = ["مرحله"] + headings + [en(r"$\Delta$ MW"), en(r"$\Delta$%")]
     rows = []
     for _, row in frame.iterrows():
-        name = config(row)
+        partition = en(row.partition)
+        width = en(row.width) if row["shape"] == "Triangular" else "—"
+        values = [partition, en(row["shape"]), width, en(row.k), en(row.n), *scores(row)]
         if summary:
-            name = r"\shortstack{" + STAGES[row.stage] + r"\\" + name + "}"
+            values = [SUMMARY_STAGES[row.stage]] + values
         elif row.selected_on_validation:
-            name += r" \(\star\)"
-        values = [name, en(row.k), en(row.n), *scores(row)]
+            values[0] += r"\(\star\)"
         if summary:
             values += [en(f"{row[m]:+.2f}") for m in ("delta_RMSE_MW", "delta_RMSE_pct")]
         rows.append(values)
-    return table(title, tag, headings, rows)
+    return table(title, tag, headings, rows, compact=True)
 
 
 def change(a, b):
@@ -162,8 +163,10 @@ def resolution_report(res):
         lines.append(f"در {fa}، برازش روی {en(row.fit_count)} مشاهده از "
                      f"{en(row.fit_start)} تا {en(row.fit_end)} انجام شد. بازهٔ هدف "
                      f"{en(row.target_start)} تا {en(row.target_end)} با {en(row.target_count)} مشاهده بود.")
-    lines.append(r"\(\star\) انتخاب اعتبارسنجی را در هر دو جدول نشان می‌دهد. "
-                 r"\en{FB} نرخ fallback است. تغییر با علامت مثبت به معنی افزایش خطاست.")
+    lines.append(r"\(\star\) سطر منتخب اعتبارسنجی را نشان می‌دهد. "
+                 r"خط تیره در ستون پهنا یعنی پهنای مثلث برای آن شکل کاربرد ندارد. "
+                 r"\en{FB} نرخ نبود قاعده در مرتبهٔ اصلی است. "
+                 r"تغییر با علامت مثبت به معنی افزایش خطاست.")
     for stage, name in STAGES.items():
         for split, fa in SPLITS.items():
             subset = data[(data.stage == stage) & (data.split == split)]

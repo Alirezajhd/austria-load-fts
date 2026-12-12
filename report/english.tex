@@ -95,6 +95,8 @@ The partition, shape, and width comparisons hold the selected baseline's
 using the width comparison only for a triangular shape. It is first evaluated
 with baseline \(k,n\), then retuned across the same grid.
 Stars mark validation selections, including in the accompanying test tables.
+The Width column reports the triangular width strategy. A dash means that the shape
+uses its own width formula. In the summary, Combined (fixed) uses the baseline's \(k,n\).
 RMSE and MAE are in MW. MAPE and FB (fallback rate) are percentages.
 A positive RMSE change means higher error.
 
@@ -103,6 +105,8 @@ A positive RMSE change means higher error.
 
 \section{Conclusion}
 \input{generated_english/conclusion}
+
+\input{ferrifuzz_en}
 
 \appendix
 \section{Full results and model artifacts}

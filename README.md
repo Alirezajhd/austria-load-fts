@@ -24,11 +24,16 @@ python -m pip install -r requirements.txt
 python fts_experiment.py --resolution hourly
 python fts_experiment.py --resolution daily
 python make_report.py
-latexmk -xelatex -cd report/main.tex
 python make_english_report.py
+python -m pip install ferrifuzz==0.2.1
+python compare_ferrifuzz.py
+latexmk -xelatex -cd report/main.tex
 latexmk -xelatex -cd report/english.tex
 python make_submission.py
 ~~~
+
+The FerriFuzz install and comparison are needed to regenerate the benchmark.
+Both PDFs can also be compiled directly from the checked-in LaTeX and figures.
 
 For a single invocation that freezes both series before evaluating either test:
 
@@ -44,6 +49,8 @@ The grids, seed, order of methods, and tie-breaking are specified in fts_experim
 - results/hourly/ and results/daily/: full experiment CSVs, three- and six-row
   summaries per split, frozen selection, width and membership diagnostics,
   selected rules and test forecasts.
+- results/ferrifuzz/: the native FerriFuzz validation search and test scores,
+  plus the comparison with the project's order, partition and fuzzy labels matched.
 - report/main.tex: Persian report. Generated tables and figures are stored
   under report/generated/ and report/figures/.
 - [Persian report (PDF)](report/main.pdf): final compiled report.

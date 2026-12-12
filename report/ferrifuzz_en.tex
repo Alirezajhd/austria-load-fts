@@ -1,0 +1,99 @@
+\clearpage\section{Matched comparison with FerriFuzz}
+
+Both models use the selected project's order, partition count, centers, widths and fuzzy labels. Fits use the official training data. One-step forecasts use observed histories and identical test timestamps. FerriFuzz 0.2.1 learns and applies its own rules.
+
+Table~\ref{tab:ferrifuzz:matched:hourly} compares the hourly test scores.
+
+\begin{resulttable}
+
+\caption{Hourly test comparison}\label{tab:ferrifuzz:matched:hourly}\par\smallskip
+
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+
+Model & Partition & Shape & Triangle width & k & n & R2 & RMSE & MAE & MAPE & FB\\\midrule
+
+Project & K-Means & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+
+FerriFuzz & K-Means & Triangular & Fixed & 5 & 30 & 0.9720 & 233.84 & 163.72 & 2.27 & 19.94\\
+
+\bottomrule\end{tabular}\end{resulttable}
+
+Project had lower RMSE. FerriFuzz RMSE was 46.02 MW (24.50\%) higher relative to the project model.
+
+Table~\ref{tab:ferrifuzz:matched:daily} compares the daily test scores.
+
+\begin{resulttable}
+
+\caption{Daily test comparison}\label{tab:ferrifuzz:matched:daily}\par\smallskip
+
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+
+Model & Partition & Shape & Triangle width & k & n & R2 & RMSE & MAE & MAPE & FB\\\midrule
+
+Project & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+
+FerriFuzz & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6468 & 582.32 & 423.85 & 5.99 & 4.97\\
+
+\bottomrule\end{tabular}\end{resulttable}
+
+Project had lower RMSE. FerriFuzz RMSE was 26.26 MW (4.72\%) higher relative to the project model.
+
+RMSE and MAE are in MW. MAPE and FB are percentages. FB counts windows missing a rule at the requested order. The project weights consequent centers by frequency and searches shorter suffixes. FerriFuzz averages distinct consequent centers without frequency weights and immediately returns the last label's center if no rule matches. The same windows lacked a full-order rule in both models. The comparison measures the joint effect of center weighting and fallback.
+
+\clearpage\subsection{Best native FerriFuzz configuration in the search grid}
+
+For each resolution, FerriFuzz 0.2.1 searched 42 configurations using Equal-Width partitions and fixed-width triangular membership functions. The lowest validation RMSE selected the winner. After refitting on all official training data, it was compared with the project's selected from-scratch model on the same test timestamps.
+
+Table~\ref{tab:ferrifuzz:native:hourly} compares the hourly test scores.
+
+\begin{resulttable}
+
+\caption{Hourly test comparison}\label{tab:ferrifuzz:native:hourly}\par\smallskip
+
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+
+Model & Partition & Shape & Triangle width & k & n & R2 & RMSE & MAE & MAPE & FB\\\midrule
+
+Project & K-Means & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+
+FerriFuzz & Equal-Width & Triangular & Fixed & 4 & 30 & 0.9777 & 208.53 & 157.11 & 2.19 & 3.22\\
+
+\bottomrule\end{tabular}\end{resulttable}
+
+Validation RMSE was 207.98 MW for the from-scratch model and 238.07 MW for the native FerriFuzz winner.
+
+Project had lower RMSE. FerriFuzz RMSE was 20.71 MW (11.03\%) higher relative to the project model.
+
+Its missing-rule rate was 16.71 percentage points lower.
+
+Table~\ref{tab:ferrifuzz:native:daily} compares the daily test scores.
+
+\begin{resulttable}
+
+\caption{Daily test comparison}\label{tab:ferrifuzz:native:daily}\par\smallskip
+
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+
+\begin{tabular}{@{}lcccccccccc@{}}\toprule
+
+Model & Partition & Shape & Triangle width & k & n & R2 & RMSE & MAE & MAPE & FB\\\midrule
+
+Project & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+
+FerriFuzz & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6595 & 571.77 & 423.16 & 6.00 & 4.42\\
+
+\bottomrule\end{tabular}\end{resulttable}
+
+Validation RMSE was 516.88 MW for the from-scratch model and 555.87 MW for the native FerriFuzz winner.
+
+Project had lower RMSE. FerriFuzz RMSE was 15.71 MW (2.83\%) higher relative to the project model.
+
+Its missing-rule rate was 0.55 percentage points lower.
+
+RMSE and MAE are in MW. MAPE and FB are percentages. These tables compare the selected configurations. In addition to center weighting and fallback, the hourly models differ in partitioning and order, and the daily models differ in triangle width.

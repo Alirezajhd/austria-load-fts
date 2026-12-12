@@ -4,17 +4,18 @@
 
 در تست، برازش روی \en{1096} مشاهده از \en{2016-01-01 00:00:00} تا \en{2018-12-31 00:00:00} انجام شد. بازهٔ هدف \en{2019-01-01 00:00:00} تا \en{2019-06-30 00:00:00} با \en{181} مشاهده بود.
 
-\(\star\) انتخاب اعتبارسنجی را در هر دو جدول نشان می‌دهد. \en{FB} نرخ fallback است. تغییر با علامت مثبت به معنی افزایش خطاست.
+\(\star\) سطر منتخب اعتبارسنجی را نشان می‌دهد. خط تیره در ستون پهنا یعنی پهنای مثلث برای آن شکل کاربرد ندارد. \en{FB} نرخ نبود قاعده در مرتبهٔ اصلی است. تغییر با علامت مثبت به معنی افزایش خطاست.
 
 جدول~\ref{tab:daily:baseline:validation} نتیجهٔ اعتبارسنجی برای خط پایهٔ تنظیم‌شده را نشان می‌دهد.
 
 \begin{resulttable}
 \caption{خط پایهٔ تنظیم‌شده در اعتبارسنجی، سری روزانه}\label{tab:daily:baseline:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -23,45 +24,48 @@
 
 \begin{resulttable}
 \caption{خط پایهٔ تنظیم‌شده در تست، سری روزانه}\label{tab:daily:baseline:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
 
 جدول کامل هر ۴۲ ترکیب در پیوست CSV آمده است. نقشهٔ شبکه در شکل~\ref{fig:daily:grid} دیده می‌شود.
 
-جدول~\ref{tab:daily:partition:validation} نتیجهٔ اعتبارسنجی برای پارتیشن را نشان می‌دهد.
+جدول~\ref{tab:daily:partition:validation} نتیجهٔ اعتبارسنجی برای پارتیشن‌بندی را نشان می‌دهد.
 
 \begin{resulttable}
-\caption{پارتیشن در اعتبارسنجی، سری روزانه}\label{tab:daily:partition:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\caption{پارتیشن‌بندی در اعتبارسنجی، سری روزانه}\label{tab:daily:partition:validation}\par\smallskip
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\shortstack{\en{Equal-Frequency / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
-\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
-\shortstack{\en{FCM / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Frequency} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
+\en{K-Means} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
+\en{FCM} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
 
-جدول~\ref{tab:daily:partition:test} نتیجهٔ تست برای پارتیشن را نشان می‌دهد.
+جدول~\ref{tab:daily:partition:test} نتیجهٔ تست برای پارتیشن‌بندی را نشان می‌دهد.
 
 \begin{resulttable}
-\caption{پارتیشن در تست، سری روزانه}\label{tab:daily:partition:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\caption{پارتیشن‌بندی در تست، سری روزانه}\label{tab:daily:partition:test}\par\smallskip
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\shortstack{\en{Equal-Frequency / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
-\shortstack{\en{K-Means / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
-\shortstack{\en{FCM / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Frequency} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
+\en{K-Means} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
+\en{FCM} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -72,14 +76,15 @@
 
 \begin{resulttable}
 \caption{شکل عضویت در اعتبارسنجی، سری روزانه}\label{tab:daily:shape:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\shortstack{\en{Equal-Width / Trapezoidal}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\shortstack{\en{Equal-Width / Gaussian}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\shortstack{\en{Equal-Width / Bell-shaped}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width} & \en{Trapezoidal} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width} & \en{Gaussian} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width} & \en{Bell-shaped} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -88,14 +93,15 @@
 
 \begin{resulttable}
 \caption{شکل عضویت در تست، سری روزانه}\label{tab:daily:shape:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\shortstack{\en{Equal-Width / Trapezoidal}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\shortstack{\en{Equal-Width / Gaussian}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\shortstack{\en{Equal-Width / Bell-shaped}\\شکل‌ویژه} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width} & \en{Trapezoidal} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width} & \en{Gaussian} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width} & \en{Bell-shaped} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -108,12 +114,13 @@
 
 \begin{resulttable}
 \caption{عرض مثلث در اعتبارسنجی، سری روزانه}\label{tab:daily:width:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+\en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -122,12 +129,13 @@
 
 \begin{resulttable}
 \caption{عرض مثلث در تست، سری روزانه}\label{tab:daily:width:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+\en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -142,11 +150,12 @@
 
 \begin{resulttable}
 \caption{ترکیب با تنظیم پایه در اعتبارسنجی، سری روزانه}\label{tab:daily:combined_fixed:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -155,11 +164,12 @@
 
 \begin{resulttable}
 \caption{ترکیب با تنظیم پایه در تست، سری روزانه}\label{tab:daily:combined_fixed:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -170,11 +180,12 @@
 
 \begin{resulttable}
 \caption{ترکیب بازتنظیم‌شده در اعتبارسنجی، سری روزانه}\label{tab:daily:combined_tuned:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -183,11 +194,12 @@
 
 \begin{resulttable}
 \caption{ترکیب بازتنظیم‌شده در تست، سری روزانه}\label{tab:daily:combined_tuned:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -198,16 +210,17 @@
 
 \begin{resulttable}
 \caption{جمع‌بندی شش مرحله در اعتبارسنجی}\label{tab:daily:summary:validation}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & تغییر مگاوات & تغییر درصد\\
+مرحله & افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & \en{$\Delta$ MW} & \en{$\Delta$\%}\\
 \midrule
-\shortstack{خط پایهٔ تنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-\shortstack{پارتیشن\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-\shortstack{شکل عضویت\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-\shortstack{عرض مثلث\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
-\shortstack{ترکیب با تنظیم پایه\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
-\shortstack{ترکیب بازتنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+خط پایهٔ تنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+افراز منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+شکل منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+پهنای منتخب & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+ترکیب با تنظیم پایه & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+ترکیب بازتنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -218,16 +231,17 @@
 
 \begin{resulttable}
 \caption{جمع‌بندی شش مرحله در تست}\label{tab:daily:summary:test}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & تغییر مگاوات & تغییر درصد\\
+مرحله & افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & \en{$\Delta$ MW} & \en{$\Delta$\%}\\
 \midrule
-\shortstack{خط پایهٔ تنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-\shortstack{پارتیشن\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-\shortstack{شکل عضویت\\\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}}} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-\shortstack{عرض مثلث\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
-\shortstack{ترکیب با تنظیم پایه\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
-\shortstack{ترکیب بازتنظیم‌شده\\\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}}} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+خط پایهٔ تنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+افراز منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+شکل منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+پهنای منتخب & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+ترکیب با تنظیم پایه & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+ترکیب بازتنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -238,12 +252,13 @@
 
 \begin{resulttable}
 \caption{حذف مؤلفه در اعتبارسنجی با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:daily:ablation:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -254,12 +269,13 @@
 
 \begin{resulttable}
 \caption{حذف مؤلفه در تست با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:daily:ablation:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Data-based}} \(\star\) & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -272,12 +288,13 @@
 
 \begin{resulttable}
 \caption{بهترین مرتبهٔ اول و بالاتر در اعتبارسنجی}\label{tab:daily:order:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{1} & \en{5} & \en{0.4059} & \en{712.89} & \en{568.77} & \en{7.52} & \en{0.00}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{1} & \en{5} & \en{0.4059} & \en{712.89} & \en{568.77} & \en{7.52} & \en{0.00}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -288,12 +305,13 @@
 
 \begin{resulttable}
 \caption{بهترین مرتبهٔ اول و بالاتر در تست}\label{tab:daily:order:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-روش و تنظیم & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
 \midrule
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{1} & \en{5} & \en{0.4427} & \en{731.48} & \en{565.78} & \en{8.00} & \en{0.00}\\
-\shortstack{\en{Equal-Width / Triangular}\\\en{Fixed}} \(\star\) & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{1} & \en{5} & \en{0.4427} & \en{731.48} & \en{565.78} & \en{8.00} & \en{0.00}\\
+\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 \bottomrule
 \end{tabular}
 \end{resulttable}

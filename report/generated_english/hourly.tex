@@ -8,11 +8,12 @@ Table~\ref{tab:hourly:baseline:validation} reports tuned baseline on validation.
 
 \begin{resulttable}
 \caption{Hourly tuned baseline on validation.}\label{tab:hourly:baseline:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -21,11 +22,12 @@ Table~\ref{tab:hourly:baseline:test} reports tuned baseline on test.
 
 \begin{resulttable}
 \caption{Hourly tuned baseline on test.}\label{tab:hourly:baseline:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -36,14 +38,15 @@ Table~\ref{tab:hourly:partition:validation} reports partitioning on validation.
 
 \begin{resulttable}
 \caption{Hourly partitioning on validation.}\label{tab:hourly:partition:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
-\shortstack{Equal-Frequency / Triangular\\Fixed} & 5 & 30 & 0.9730 & 230.41 & 166.60 & 2.18 & 34.54\\
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
-\shortstack{FCM / Triangular\\Fixed} & 5 & 30 & 0.9759 & 217.79 & 156.83 & 2.09 & 28.61\\
+Equal-Width & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Frequency & Triangular & Fixed & 5 & 30 & 0.9730 & 230.41 & 166.60 & 2.18 & 34.54\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
+FCM & Triangular & Fixed & 5 & 30 & 0.9759 & 217.79 & 156.83 & 2.09 & 28.61\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -52,14 +55,15 @@ Table~\ref{tab:hourly:partition:test} reports partitioning on test.
 
 \begin{resulttable}
 \caption{Hourly partitioning on test.}\label{tab:hourly:partition:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
-\shortstack{Equal-Frequency / Triangular\\Fixed} & 5 & 30 & 0.9807 & 193.97 & 139.64 & 1.94 & 24.93\\
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
-\shortstack{FCM / Triangular\\Fixed} & 5 & 30 & 0.9838 & 178.03 & 128.28 & 1.78 & 17.20\\
+Equal-Width & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Frequency & Triangular & Fixed & 5 & 30 & 0.9807 & 193.97 & 139.64 & 1.94 & 24.93\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+FCM & Triangular & Fixed & 5 & 30 & 0.9838 & 178.03 & 128.28 & 1.78 & 17.20\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -70,14 +74,15 @@ Table~\ref{tab:hourly:shape:validation} reports membership shape on validation.
 
 \begin{resulttable}
 \caption{Hourly membership shape on validation.}\label{tab:hourly:shape:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
-\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
-\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
-\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width & Trapezoidal & --- & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width & Gaussian & --- & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width & Bell-shaped & --- & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -86,14 +91,15 @@ Table~\ref{tab:hourly:shape:test} reports membership shape on test.
 
 \begin{resulttable}
 \caption{Hourly membership shape on test.}\label{tab:hourly:shape:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
-\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
-\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
-\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width & Trapezoidal & --- & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width & Gaussian & --- & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width & Bell-shaped & --- & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -106,12 +112,13 @@ Table~\ref{tab:hourly:width:validation} reports triangle width on validation.
 
 \begin{resulttable}
 \caption{Hourly triangle width on validation.}\label{tab:hourly:width:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
-\shortstack{Equal-Width / Triangular\\Data-based} & 5 & 30 & 0.9775 & 210.43 & 154.88 & 2.09 & 19.63\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width & Triangular & Data-based & 5 & 30 & 0.9775 & 210.43 & 154.88 & 2.09 & 19.63\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -120,12 +127,13 @@ Table~\ref{tab:hourly:width:test} reports triangle width on test.
 
 \begin{resulttable}
 \caption{Hourly triangle width on test.}\label{tab:hourly:width:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
-\shortstack{Equal-Width / Triangular\\Data-based} & 5 & 30 & 0.9829 & 182.94 & 132.74 & 1.85 & 10.01\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width & Triangular & Data-based & 5 & 30 & 0.9829 & 182.94 & 132.74 & 1.85 & 10.01\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -140,11 +148,12 @@ Table~\ref{tab:hourly:combined_fixed:validation} reports combined at baseline se
 
 \begin{resulttable}
 \caption{Hourly combined at baseline settings on validation.}\label{tab:hourly:combined_fixed:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -153,11 +162,12 @@ Table~\ref{tab:hourly:combined_fixed:test} reports combined at baseline settings
 
 \begin{resulttable}
 \caption{Hourly combined at baseline settings on test.}\label{tab:hourly:combined_fixed:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -168,11 +178,12 @@ Table~\ref{tab:hourly:combined_tuned:validation} reports retuned combined on val
 
 \begin{resulttable}
 \caption{Hourly retuned combined on validation.}\label{tab:hourly:combined_tuned:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -181,11 +192,12 @@ Table~\ref{tab:hourly:combined_tuned:test} reports retuned combined on test.
 
 \begin{resulttable}
 \caption{Hourly retuned combined on test.}\label{tab:hourly:combined_tuned:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -196,16 +208,17 @@ Table~\ref{tab:hourly:summary:validation} summarizes the six stages on validatio
 
 \begin{resulttable}
 \caption{Hourly six-stage summary on validation.}\label{tab:hourly:summary:validation}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+Stage & Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
 \midrule
-\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
-\shortstack{Partitioning\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
-\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
-\shortstack{Triangle width\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
-\shortstack{Combined at baseline settings\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
-\shortstack{Retuned combined\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Tuned baseline & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Best partition & K-Means & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Best shape & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Best width & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Combined (fixed) & K-Means & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Retuned combined & K-Means & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -216,16 +229,17 @@ Table~\ref{tab:hourly:summary:test} summarizes the six stages on test.
 
 \begin{resulttable}
 \caption{Hourly six-stage summary on test.}\label{tab:hourly:summary:test}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+Stage & Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
 \midrule
-\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
-\shortstack{Partitioning\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
-\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
-\shortstack{Triangle width\\Equal-Width / Triangular\\Fixed} & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
-\shortstack{Combined at baseline settings\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
-\shortstack{Retuned combined\\K-Means / Triangular\\Fixed} & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Tuned baseline & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Best partition & K-Means & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Best shape & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Best width & Equal-Width & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Combined (fixed) & K-Means & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Retuned combined & K-Means & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -238,12 +252,13 @@ Table~\ref{tab:hourly:ablation:validation} restores each changed component to it
 
 \begin{resulttable}
 \caption{Hourly ablation on validation.}\label{tab:hourly:ablation:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -254,12 +269,13 @@ Table~\ref{tab:hourly:ablation:test} restores each changed component to its base
 
 \begin{resulttable}
 \caption{Hourly ablation on test.}\label{tab:hourly:ablation:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{K-Means / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+K-Means\(\star\) & Triangular & Fixed & 5 & 30 & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -270,12 +286,13 @@ Table~\ref{tab:hourly:order:validation} compares tuned first- and higher-order b
 
 \begin{resulttable}
 \caption{Hourly FOFTS and HOFTS on validation.}\label{tab:hourly:order:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 30 & 0.9225 & 390.42 & 294.75 & 3.96 & 0.00\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Equal-Width\(\star\) & Triangular & Fixed & 1 & 30 & 0.9225 & 390.42 & 294.75 & 3.96 & 0.00\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -286,12 +303,13 @@ Table~\ref{tab:hourly:order:test} compares tuned first- and higher-order baselin
 
 \begin{resulttable}
 \caption{Hourly FOFTS and HOFTS on test.}\label{tab:hourly:order:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 30 & 0.9306 & 368.19 & 270.53 & 3.76 & 0.00\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Equal-Width\(\star\) & Triangular & Fixed & 1 & 30 & 0.9306 & 368.19 & 270.53 & 3.76 & 0.00\\
+Equal-Width\(\star\) & Triangular & Fixed & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 \bottomrule
 \end{tabular}
 \end{resulttable}

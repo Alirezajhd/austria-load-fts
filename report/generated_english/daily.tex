@@ -8,11 +8,12 @@ Table~\ref{tab:daily:baseline:validation} reports tuned baseline on validation.
 
 \begin{resulttable}
 \caption{Daily tuned baseline on validation.}\label{tab:daily:baseline:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -21,11 +22,12 @@ Table~\ref{tab:daily:baseline:test} reports tuned baseline on test.
 
 \begin{resulttable}
 \caption{Daily tuned baseline on test.}\label{tab:daily:baseline:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -36,14 +38,15 @@ Table~\ref{tab:daily:partition:validation} reports partitioning on validation.
 
 \begin{resulttable}
 \caption{Daily partitioning on validation.}\label{tab:daily:partition:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
-\shortstack{Equal-Frequency / Triangular\\Fixed} & 3 & 10 & 0.3073 & 769.74 & 551.07 & 7.29 & 15.56\\
-\shortstack{K-Means / Triangular\\Fixed} & 3 & 10 & 0.5936 & 589.59 & 432.87 & 5.84 & 17.78\\
-\shortstack{FCM / Triangular\\Fixed} & 3 & 10 & 0.6332 & 560.17 & 405.80 & 5.46 & 15.56\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Frequency & Triangular & Fixed & 3 & 10 & 0.3073 & 769.74 & 551.07 & 7.29 & 15.56\\
+K-Means & Triangular & Fixed & 3 & 10 & 0.5936 & 589.59 & 432.87 & 5.84 & 17.78\\
+FCM & Triangular & Fixed & 3 & 10 & 0.6332 & 560.17 & 405.80 & 5.46 & 15.56\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -52,14 +55,15 @@ Table~\ref{tab:daily:partition:test} reports partitioning on test.
 
 \begin{resulttable}
 \caption{Daily partitioning on test.}\label{tab:daily:partition:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
-\shortstack{Equal-Frequency / Triangular\\Fixed} & 3 & 10 & 0.7016 & 535.27 & 378.70 & 5.36 & 8.29\\
-\shortstack{K-Means / Triangular\\Fixed} & 3 & 10 & 0.7855 & 453.84 & 318.05 & 4.59 & 3.87\\
-\shortstack{FCM / Triangular\\Fixed} & 3 & 10 & 0.6879 & 547.38 & 381.18 & 5.35 & 6.08\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Frequency & Triangular & Fixed & 3 & 10 & 0.7016 & 535.27 & 378.70 & 5.36 & 8.29\\
+K-Means & Triangular & Fixed & 3 & 10 & 0.7855 & 453.84 & 318.05 & 4.59 & 3.87\\
+FCM & Triangular & Fixed & 3 & 10 & 0.6879 & 547.38 & 381.18 & 5.35 & 6.08\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -70,14 +74,15 @@ Table~\ref{tab:daily:shape:validation} reports membership shape on validation.
 
 \begin{resulttable}
 \caption{Daily membership shape on validation.}\label{tab:daily:shape:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
-\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
-\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
-\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width & Trapezoidal & --- & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width & Gaussian & --- & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width & Bell-shaped & --- & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -86,14 +91,15 @@ Table~\ref{tab:daily:shape:test} reports membership shape on test.
 
 \begin{resulttable}
 \caption{Daily membership shape on test.}\label{tab:daily:shape:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
-\shortstack{Equal-Width / Trapezoidal\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
-\shortstack{Equal-Width / Gaussian\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
-\shortstack{Equal-Width / Bell-shaped\\Shape-specific width} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width & Trapezoidal & --- & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width & Gaussian & --- & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width & Bell-shaped & --- & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -106,12 +112,13 @@ Table~\ref{tab:daily:width:validation} reports triangle width on validation.
 
 \begin{resulttable}
 \caption{Daily triangle width on validation.}\label{tab:daily:width:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+Equal-Width & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -120,12 +127,13 @@ Table~\ref{tab:daily:width:test} reports triangle width on test.
 
 \begin{resulttable}
 \caption{Daily triangle width on test.}\label{tab:daily:width:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+Equal-Width & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -140,11 +148,12 @@ Table~\ref{tab:daily:combined_fixed:validation} reports combined at baseline set
 
 \begin{resulttable}
 \caption{Daily combined at baseline settings on validation.}\label{tab:daily:combined_fixed:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -153,11 +162,12 @@ Table~\ref{tab:daily:combined_fixed:test} reports combined at baseline settings 
 
 \begin{resulttable}
 \caption{Daily combined at baseline settings on test.}\label{tab:daily:combined_fixed:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -168,11 +178,12 @@ Table~\ref{tab:daily:combined_tuned:validation} reports retuned combined on vali
 
 \begin{resulttable}
 \caption{Daily retuned combined on validation.}\label{tab:daily:combined_tuned:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -181,11 +192,12 @@ Table~\ref{tab:daily:combined_tuned:test} reports retuned combined on test.
 
 \begin{resulttable}
 \caption{Daily retuned combined on test.}\label{tab:daily:combined_tuned:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -196,16 +208,17 @@ Table~\ref{tab:daily:summary:validation} summarizes the six stages on validation
 
 \begin{resulttable}
 \caption{Daily six-stage summary on validation.}\label{tab:daily:summary:validation}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+Stage & Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
 \midrule
-\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
-\shortstack{Partitioning\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
-\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
-\shortstack{Triangle width\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
-\shortstack{Combined at baseline settings\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
-\shortstack{Retuned combined\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Tuned baseline & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Best partition & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Best shape & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Best width & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Combined (fixed) & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Retuned combined & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -216,16 +229,17 @@ Table~\ref{tab:daily:summary:test} summarizes the six stages on test.
 
 \begin{resulttable}
 \caption{Daily six-stage summary on test.}\label{tab:daily:summary:test}\par\smallskip
-\begin{tabular}{@{}rccccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rcccccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
+Stage & Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB & $\Delta$ MW & $\Delta\%$\\
 \midrule
-\shortstack{Tuned baseline\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
-\shortstack{Partitioning\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
-\shortstack{Membership shape\\Equal-Width / Triangular\\Fixed} & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
-\shortstack{Triangle width\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
-\shortstack{Combined at baseline settings\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
-\shortstack{Retuned combined\\Equal-Width / Triangular\\Data-based} & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Tuned baseline & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Best partition & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Best shape & Equal-Width & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Best width & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Combined (fixed) & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Retuned combined & Equal-Width & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -238,12 +252,13 @@ Table~\ref{tab:daily:ablation:validation} restores each changed component to its
 
 \begin{resulttable}
 \caption{Daily ablation on validation.}\label{tab:daily:ablation:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -254,12 +269,13 @@ Table~\ref{tab:daily:ablation:test} restores each changed component to its basel
 
 \begin{resulttable}
 \caption{Daily ablation on test.}\label{tab:daily:ablation:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Data-based}\(\star\) & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width\(\star\) & Triangular & Data-based & 3 & 10 & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -270,12 +286,13 @@ Table~\ref{tab:daily:order:validation} compares tuned first- and higher-order ba
 
 \begin{resulttable}
 \caption{Daily FOFTS and HOFTS on validation.}\label{tab:daily:order:validation}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 5 & 0.4059 & 712.89 & 568.77 & 7.52 & 0.00\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Equal-Width\(\star\) & Triangular & Fixed & 1 & 5 & 0.4059 & 712.89 & 568.77 & 7.52 & 0.00\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
@@ -286,12 +303,13 @@ Table~\ref{tab:daily:order:test} compares tuned first- and higher-order baseline
 
 \begin{resulttable}
 \caption{Daily FOFTS and HOFTS on test.}\label{tab:daily:order:test}\par\smallskip
-\begin{tabular}{@{}rccccccc@{}}
+\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}rccccccccc@{}}
 \toprule
-Model & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
+Partition & Shape & Width & $k$ & $n$ & $R^2$ & RMSE & MAE & MAPE & FB\\
 \midrule
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 1 & 5 & 0.4427 & 731.48 & 565.78 & 8.00 & 0.00\\
-\shortstack{Equal-Width / Triangular\\Fixed}\(\star\) & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Equal-Width\(\star\) & Triangular & Fixed & 1 & 5 & 0.4427 & 731.48 & 565.78 & 8.00 & 0.00\\
+Equal-Width\(\star\) & Triangular & Fixed & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 \bottomrule
 \end{tabular}
 \end{resulttable}
