@@ -111,11 +111,50 @@ class Results:
     def scores(self, row):
         return [self.en(f"{row.R2:.4f}")] + [self.num(row[m]) for m in METRICS[1:]]
 
+    def setting(self, row, field, selected=False, reference=None):
+        """A bold value differs from the reference. A star records selection."""
+        ref = self.base if reference is None else reference
+        value = str(row[field])
+        if row[field] != ref[field]:
+            value = r"\textbf{" + value + "}"
+        if selected:
+            value += r"$^{\star}$"
+        return self.en(value)
+
+    def settings_line(self, tag):
+        t, e, b = self.t, self.en, self.base
+        shared = [self.name]
+        if tag not in ("order", "grid", "audit"):
+            shared.append(self.params)
+        if tag.startswith("summary"):
+            shared += [t("Bold = changed from baseline", "پررنگ یعنی تفاوت با پایه"),
+                       t(r"$\star$ = choice at that stage", r"$\star$ یعنی انتخاب آن مرحله")]
+        elif tag == "audit":
+            shared.append(e(b["shape"]))
+            shared.append(t("Bold = changed setting", "پررنگ یعنی تنظیم تغییرکرده"))
+        else:
+            if tag != "partition":
+                shared.append(t("Partition", "افراز") + " " + e(b.partition))
+            if tag != "shape":
+                shared.append(t("Shape", "شکل") + " " + e(b["shape"]))
+            if tag in ("labels", "windows"):
+                shared.append(e(r"Fixed vs. \textbf{Data-based}"))
+            elif tag == "shape":
+                shared.append(t(r"Fixed scale $d$ (half height at $d/2$)",
+                                r"مقیاس ثابت $d$ و نیمه‌ارتفاع در $d/2$"))
+            elif tag == "partition":
+                shared.append(t("Width by neighbor spacing", "پهنا بر اساس فاصلهٔ همسایه"))
+            elif tag != "width":
+                shared.append(t("Width", "پهنا") + " " + e(b.width))
+        return r"\quad$\cdot$\quad ".join(shared) + r"\par\smallskip"
+
     def table(self, tag, title, heads, rows):
         ref = f"tab:{self.res}:{tag}"
         align = self.t("l", "r") + "c" * (len(heads)-1)
         self.lines += [r"\begin{resulttable}",
                        rf"\caption{{{title}}}\label{{{ref}}}\par\smallskip",
+                       self.settings_line(tag),
+                       r"\setlength{\tabcolsep}{1.6pt}" if tag.startswith("summary") else "",
                        r"\renewcommand{\arraystretch}{1.24}",
                        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}" + align + r"@{}}",
                        r"\toprule " + " & ".join(heads) + r"\\\midrule"]
@@ -145,7 +184,9 @@ class Results:
                 rows.append(None)
             for family in ("fofts","hofts"):
                 r = self.selected("baseline_"+family,s)
-                rows.append([self.splits[i],e(family.upper()),e(r.k),e(r.n),*self.scores(r)])
+                first = self.selected("baseline_fofts",s)
+                rows.append([self.splits[i],e(family.upper()),
+                             *[self.setting(r,key,reference=first) for key in ("k","n")],*self.scores(r)])
         ref = self.table("order", t("Best baseline in each order family", "بهترین تنظیم مدل پایه در هر گروه مرتبه"),
                          [t("Period","بازه"),t("Family","گروه"),e("k"),e("n"),*self.metrics],rows)
         a = self.selected("baseline_fofts","test")
@@ -190,10 +231,10 @@ class Results:
     def components(self):
         t,e = self.t,self.en
         self.heading("Which single change helps?", "تغییر کدام جزء مفید بود؟",True)
-        self.say(f"All three comparisons restart from the baseline at {self.params}. Read the validation "
-                 "rows first. Bold names mark the validation choice in both periods. RMSE and MAE are in MW.",
-                 f"هر سه مقایسه از مدل پایه با {self.params} شروع می‌شوند. ترتیب گزینه‌ها در اعتبارسنجی "
-                 "و آزمون یکسان است. نام پررنگ در هر دو بازه انتخاب اعتبارسنجی را نشان می‌دهد.")
+        self.say(r"Each table varies one setting. Bold values differ from the baseline. A star ($\star$) "
+                 "tracks the validation choice in both periods, even in a tie. RMSE and MAE are in MW.",
+                 r"در هر جدول فقط یک تنظیم را تغییر دادیم. مقادیر پررنگ با پایه فرق دارند. ستاره ($\star$) "
+                 "در هر دو بازه انتخاب اعتبارسنجی را حتی در صورت تساوی نشان می‌دهد.")
         for stage,head,caption in [
             ("partition",t("Centers","مرکزها"),t("Partitioning with triangles spanning adjacent centers","افراز با مثلث‌هایی تا مرکز همسایه")),
             ("shape",t("Shape","شکل"),t("Membership shape with equally spaced centers","شکل تابع عضویت با مرکزهای هم‌فاصله")),
@@ -203,9 +244,7 @@ class Results:
                 if i:
                     rows.append(None)
                 for _,r in self.rows(stage,s).iterrows():
-                    name = e(r[stage])
-                    if r.selected_on_validation:
-                        name = r"\textbf{" + name + "}"
+                    name = self.setting(r,stage,r.selected_on_validation)
                     rows.append([self.splits[i],name,*self.scores(r)])
             ref = self.table(stage,caption,[t("Period","بازه"),head,*self.metrics],rows)
             v = self.selected(stage)
@@ -245,11 +284,12 @@ class Results:
             rows = []
             for name,(_,r) in zip(stages,self.summary[self.summary.split==s].iterrows(),strict=True):
                 assert (r.k,r.n,r["shape"]) == (self.base.k,self.base.n,"Triangular")
-                rows.append([name,e(r.partition),e(r.width),*self.scores(r),
+                settings = [self.setting(r,key,r.stage == key) for key in ("partition","shape","width")]
+                rows.append([name,*settings,*self.scores(r),
                              *[e(f"{x:+.2f}") for x in (r.delta_RMSE_MW,r.delta_RMSE_pct)]])
             rows.insert(4,None)
             ref = self.table("summary"+s,self.splits[i]+t(" performance relative to baseline"," و تغییر خطا نسبت به پایه"),
-                             [t("Stage","مرحله"),t("Centers","افراز"),t("Width","پهنا"),*self.metrics,
+                             [t("Stage","مرحله"),t("Partition","افراز"),t("Shape","شکل"),t("Width","پهنا"),*self.metrics,
                               e(r"$\Delta$ MW"),e(r"$\Delta\%$")],rows)
             r = self.selected("final",s)
             diff = r.RMSE-self.selected("baseline",s).RMSE
@@ -370,11 +410,13 @@ class Results:
         for stage,name in zip(("baseline","combined_tuned"),[t("Baseline","پایه"),t("Combined","ترکیب")]):
             r = self.selected(stage,"test")
             low = self.rows(stage,"test").sort_values("RMSE").iloc[0]
-            rows.append([name,self.params,self.num(r.RMSE),self.en(f"k={low.k}, n={low.n}"),self.num(low.RMSE)])
+            pair = self.setting(low,"k",reference=r) + ", " + self.setting(low,"n",reference=r)
+            rows.append([name,self.setting(r,"partition"),self.setting(r,"width"),self.params,
+                         self.num(r.RMSE),pair,self.num(low.RMSE)])
         ref = self.table("audit",t("Test RMSE (MW) at the frozen choice and at the retrospective minimum",
                                    "خطای آزمون به مگاوات در انتخاب قبلی و کمینهٔ پس از مشاهدهٔ آزمون"),
-                         [t("Model","مدل"),t("Validation pick","انتخاب اعتبارسنجی"),t("Test RMSE","خطای آزمون"),
-                          t("Test minimum at","تنظیم کمینهٔ آزمون"),t("Min RMSE","کمترین خطا")],rows)
+                         [t("Model","مدل"),t("Partition","افراز"),t("Width","پهنا"),t("Validation pick","انتخاب اعتبارسنجی"),
+                          t("Test RMSE","خطای آزمون"),t("Test best (k, n)","تنظیم کمینهٔ آزمون"),t("Min RMSE","کمترین خطا")],rows)
         self.say(f"{ref} separates two questions. The first error column evaluates the validation choice. "
                  "The last column describes what was possible in hindsight. Choosing that cell after seeing test errors would bias evaluation.",
                  f"در {ref} خطای اول عملکرد انتخاب از پیش تعیین‌شده است. ستون آخر کمترین خطایی است که پس از دیدن کل آزمون پیدا می‌شود. "

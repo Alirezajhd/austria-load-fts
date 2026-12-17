@@ -8,6 +8,10 @@ We tested seven orders and six partition counts with equal spacing, triangular m
 
 \caption{Best baseline in each order family}\label{tab:hourly:order}\par\smallskip
 
+Hourly\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width Fixed\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
@@ -16,13 +20,13 @@ We tested seven orders and six partition counts with equal spacing, triangular m
 
 Validation & FOFTS & 1 & 30 & 0.9225 & 390.42 & 294.75 & 3.96 & 0.00\\
 
-Validation & HOFTS & 5 & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & HOFTS & \textbf{5} & 30 & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
 \midrule
 
 Test & FOFTS & 1 & 30 & 0.9306 & 368.19 & 270.53 & 3.76 & 0.00\\
 
-Test & HOFTS & 5 & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & HOFTS & \textbf{5} & 30 & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -33,6 +37,10 @@ In Table~\ref{tab:hourly:order}, HOFTS wins at k=5, n=30. Test RMSE falls from 3
 \begin{resulttable}
 
 \caption{Baseline validation RMSE (MW). Rows vary order and columns vary center count.}\label{tab:hourly:grid}\par\smallskip
+
+Hourly\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width Fixed\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -68,11 +76,15 @@ Fit on 26,304 readings including validation. Use the last 5 observed loads to pr
 
 \clearpage\subsection{Which single change helps?}
 
-All three comparisons restart from the baseline at k=5, n=30. Read the validation rows first. Bold names mark the validation choice in both periods. RMSE and MAE are in MW.
+Each table varies one setting. Bold values differ from the baseline. A star ($\star$) tracks the validation choice in both periods, even in a tie. RMSE and MAE are in MW.
 
 \begin{resulttable}
 
 \caption{Partitioning with triangles spanning adjacent centers}\label{tab:hourly:partition}\par\smallskip
+
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width by neighbor spacing\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -82,21 +94,21 @@ All three comparisons restart from the baseline at k=5, n=30. Read the validatio
 
 Validation & Equal-Width & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
-Validation & Equal-Frequency & 0.9730 & 230.41 & 166.60 & 2.18 & 34.54\\
+Validation & \textbf{Equal-Frequency} & 0.9730 & 230.41 & 166.60 & 2.18 & 34.54\\
 
-Validation & \textbf{K-Means} & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
+Validation & \textbf{K-Means}$^{\star}$ & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62\\
 
-Validation & FCM & 0.9759 & 217.79 & 156.83 & 2.09 & 28.61\\
+Validation & \textbf{FCM} & 0.9759 & 217.79 & 156.83 & 2.09 & 28.61\\
 
 \midrule
 
 Test & Equal-Width & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
-Test & Equal-Frequency & 0.9807 & 193.97 & 139.64 & 1.94 & 24.93\\
+Test & \textbf{Equal-Frequency} & 0.9807 & 193.97 & 139.64 & 1.94 & 24.93\\
 
-Test & \textbf{K-Means} & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
+Test & \textbf{K-Means}$^{\star}$ & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94\\
 
-Test & FCM & 0.9838 & 178.03 & 128.28 & 1.78 & 17.20\\
+Test & \textbf{FCM} & 0.9838 & 178.03 & 128.28 & 1.78 & 17.20\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -106,29 +118,33 @@ In Table~\ref{tab:hourly:partition}, K-Means wins validation (207.98 MW). FCM ha
 
 \caption{Membership shape with equally spaced centers}\label{tab:hourly:shape}\par\smallskip
 
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Fixed scale $d$ (half height at $d/2$)\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 
 \toprule Period & Shape & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%)\\\midrule
 
-Validation & \textbf{Triangular} & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & Triangular$^{\star}$ & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
-Validation & Trapezoidal & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & \textbf{Trapezoidal} & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
-Validation & Gaussian & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & \textbf{Gaussian} & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
-Validation & Bell-shaped & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & \textbf{Bell-shaped} & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
 \midrule
 
-Test & \textbf{Triangular} & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & Triangular$^{\star}$ & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
-Test & Trapezoidal & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & \textbf{Trapezoidal} & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
-Test & Gaussian & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & \textbf{Gaussian} & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
-Test & Bell-shaped & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & \textbf{Bell-shaped} & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -138,21 +154,25 @@ All four shapes tie in Table~\ref{tab:hourly:shape}. Membership degrees differ b
 
 \caption{Triangle width with equally spaced centers}\label{tab:hourly:width}\par\smallskip
 
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 
 \toprule Period & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%)\\\midrule
 
-Validation & \textbf{Fixed} & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
+Validation & Fixed$^{\star}$ & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72\\
 
-Validation & Data-based & 0.9775 & 210.43 & 154.88 & 2.09 & 19.63\\
+Validation & \textbf{Data-based} & 0.9775 & 210.43 & 154.88 & 2.09 & 19.63\\
 
 \midrule
 
-Test & \textbf{Fixed} & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
+Test & Fixed$^{\star}$ & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04\\
 
-Test & Data-based & 0.9829 & 182.94 & 132.74 & 1.85 & 10.01\\
+Test & \textbf{Data-based} & 0.9829 & 182.94 & 132.74 & 1.85 & 10.01\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -168,25 +188,29 @@ The last two columns measure the change in RMSE relative to the first row of the
 
 \caption{Validation performance relative to baseline}\label{tab:hourly:summaryvalidation}\par\smallskip
 
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Bold = changed from baseline\quad$\cdot$\quad $\star$ = choice at that stage\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
 
-\toprule Stage & Centers & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
+\toprule Stage & Partition & Shape & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
 
-Baseline & Equal-Width & Fixed & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Baseline & Equal-Width & Triangular & Fixed & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
 
-Partition & K-Means & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Partition & \textbf{K-Means}$^{\star}$ & Triangular & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
 
-Shape & Equal-Width & Fixed & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Shape & Equal-Width & Triangular$^{\star}$ & Fixed & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
 
-Width & Equal-Width & Fixed & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
+Width & Equal-Width & Triangular & Fixed$^{\star}$ & 0.9776 & 209.66 & 154.43 & 2.09 & 19.72 & +0.00 & +0.00\\
 
 \midrule
 
-Combined & K-Means & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Combined & \textbf{K-Means} & Triangular & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
 
-Retuned & K-Means & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
+Retuned & \textbf{K-Means} & Triangular & Fixed & 0.9780 & 207.98 & 148.49 & 1.98 & 26.62 & -1.68 & -0.80\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -196,25 +220,29 @@ In Table~\ref{tab:hourly:summaryvalidation}, the combined model reduces RMSE by 
 
 \caption{Test performance relative to baseline}\label{tab:hourly:summarytest}\par\smallskip
 
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Bold = changed from baseline\quad$\cdot$\quad $\star$ = choice at that stage\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
 
-\toprule Stage & Centers & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
+\toprule Stage & Partition & Shape & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
 
-Baseline & Equal-Width & Fixed & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Baseline & Equal-Width & Triangular & Fixed & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
 
-Partition & K-Means & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Partition & \textbf{K-Means}$^{\star}$ & Triangular & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
 
-Shape & Equal-Width & Fixed & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Shape & Equal-Width & Triangular$^{\star}$ & Fixed & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
 
-Width & Equal-Width & Fixed & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
+Width & Equal-Width & Triangular & Fixed$^{\star}$ & 0.9828 & 183.45 & 133.00 & 1.86 & 10.04 & +0.00 & +0.00\\
 
 \midrule
 
-Combined & K-Means & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Combined & \textbf{K-Means} & Triangular & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
 
-Retuned & K-Means & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
+Retuned & \textbf{K-Means} & Triangular & Fixed & 0.9819 & 187.82 & 133.88 & 1.87 & 19.94 & +4.36 & +2.38\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -233,6 +261,10 @@ Compare fixed and data-based triangles on identical equal-width centers (k=5, n=
 \begin{resulttable}
 
 \caption{Readings by load band. Percentages use the count in each row.}\label{tab:hourly:labels}\par\smallskip
+
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Fixed vs. \textbf{Data-based}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -279,6 +311,10 @@ Now count forecasts. Each uses 5 earlier labels. One changed reading can affect 
 \begin{resulttable}
 
 \caption{Forecasts grouped by which method needed backoff. Both errors are RMSE in MW.}\label{tab:hourly:windows}\par\smallskip
+
+Hourly\quad$\cdot$\quad k=5, n=30\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Fixed vs. \textbf{Data-based}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -330,15 +366,19 @@ In Figure~\ref{fig:hourly_grid}, the outlined cell marks the validation choice o
 
 \caption{Test RMSE (MW) at the frozen choice and at the retrospective minimum}\label{tab:hourly:audit}\par\smallskip
 
+Hourly\quad$\cdot$\quad Triangular\quad$\cdot$\quad Bold = changed setting\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 
-\toprule Model & Validation pick & Test RMSE & Test minimum at & Min RMSE\\\midrule
+\toprule Model & Partition & Width & Validation pick & Test RMSE & Test best (k, n) & Min RMSE\\\midrule
 
-Baseline & k=5, n=30 & 183.45 & k=5, n=30 & 183.45\\
+Baseline & Equal-Width & Fixed & k=5, n=30 & 183.45 & 5, 30 & 183.45\\
 
-Combined & k=5, n=30 & 187.82 & k=5, n=30 & 187.82\\
+Combined & \textbf{K-Means} & Fixed & k=5, n=30 & 187.82 & 5, 30 & 187.82\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 

@@ -8,6 +8,10 @@ We tested seven orders and six partition counts with equal spacing, triangular m
 
 \caption{Best baseline in each order family}\label{tab:daily:order}\par\smallskip
 
+Daily\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width Fixed\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}
@@ -16,13 +20,13 @@ We tested seven orders and six partition counts with equal spacing, triangular m
 
 Validation & FOFTS & 1 & 5 & 0.4059 & 712.89 & 568.77 & 7.52 & 0.00\\
 
-Validation & HOFTS & 3 & 10 & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & HOFTS & \textbf{3} & \textbf{10} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
 \midrule
 
 Test & FOFTS & 1 & 5 & 0.4427 & 731.48 & 565.78 & 8.00 & 0.00\\
 
-Test & HOFTS & 3 & 10 & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & HOFTS & \textbf{3} & \textbf{10} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -33,6 +37,10 @@ In Table~\ref{tab:daily:order}, HOFTS wins at k=3, n=10. Test RMSE falls from 73
 \begin{resulttable}
 
 \caption{Baseline validation RMSE (MW). Rows vary order and columns vary center count.}\label{tab:daily:grid}\par\smallskip
+
+Daily\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width Fixed\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -68,11 +76,15 @@ Fit on 1,096 readings including validation. Use the last 3 observed loads to pre
 
 \clearpage\subsection{Which single change helps?}
 
-All three comparisons restart from the baseline at k=3, n=10. Read the validation rows first. Bold names mark the validation choice in both periods. RMSE and MAE are in MW.
+Each table varies one setting. Bold values differ from the baseline. A star ($\star$) tracks the validation choice in both periods, even in a tie. RMSE and MAE are in MW.
 
 \begin{resulttable}
 
 \caption{Partitioning with triangles spanning adjacent centers}\label{tab:daily:partition}\par\smallskip
+
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Width by neighbor spacing\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -80,23 +92,23 @@ All three comparisons restart from the baseline at k=3, n=10. Read the validatio
 
 \toprule Period & Centers & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%)\\\midrule
 
-Validation & \textbf{Equal-Width} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & Equal-Width$^{\star}$ & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
-Validation & Equal-Frequency & 0.3073 & 769.74 & 551.07 & 7.29 & 15.56\\
+Validation & \textbf{Equal-Frequency} & 0.3073 & 769.74 & 551.07 & 7.29 & 15.56\\
 
-Validation & K-Means & 0.5936 & 589.59 & 432.87 & 5.84 & 17.78\\
+Validation & \textbf{K-Means} & 0.5936 & 589.59 & 432.87 & 5.84 & 17.78\\
 
-Validation & FCM & 0.6332 & 560.17 & 405.80 & 5.46 & 15.56\\
+Validation & \textbf{FCM} & 0.6332 & 560.17 & 405.80 & 5.46 & 15.56\\
 
 \midrule
 
-Test & \textbf{Equal-Width} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & Equal-Width$^{\star}$ & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
-Test & Equal-Frequency & 0.7016 & 535.27 & 378.70 & 5.36 & 8.29\\
+Test & \textbf{Equal-Frequency} & 0.7016 & 535.27 & 378.70 & 5.36 & 8.29\\
 
-Test & K-Means & 0.7855 & 453.84 & 318.05 & 4.59 & 3.87\\
+Test & \textbf{K-Means} & 0.7855 & 453.84 & 318.05 & 4.59 & 3.87\\
 
-Test & FCM & 0.6879 & 547.38 & 381.18 & 5.35 & 6.08\\
+Test & \textbf{FCM} & 0.6879 & 547.38 & 381.18 & 5.35 & 6.08\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -106,29 +118,33 @@ In Table~\ref{tab:daily:partition}, Equal-Width wins validation (523.54 MW). K-M
 
 \caption{Membership shape with equally spaced centers}\label{tab:daily:shape}\par\smallskip
 
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Fixed scale $d$ (half height at $d/2$)\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 
 \toprule Period & Shape & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%)\\\midrule
 
-Validation & \textbf{Triangular} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & Triangular$^{\star}$ & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
-Validation & Trapezoidal & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & \textbf{Trapezoidal} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
-Validation & Gaussian & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & \textbf{Gaussian} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
-Validation & Bell-shaped & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
+Validation & \textbf{Bell-shaped} & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
 \midrule
 
-Test & \textbf{Triangular} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & Triangular$^{\star}$ & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
-Test & Trapezoidal & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & \textbf{Trapezoidal} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
-Test & Gaussian & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & \textbf{Gaussian} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
-Test & Bell-shaped & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
+Test & \textbf{Bell-shaped} & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -138,6 +154,10 @@ All four shapes tie in Table~\ref{tab:daily:shape}. Membership degrees differ bu
 
 \caption{Triangle width with equally spaced centers}\label{tab:daily:width}\par\smallskip
 
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
@@ -146,13 +166,13 @@ All four shapes tie in Table~\ref{tab:daily:shape}. Membership degrees differ bu
 
 Validation & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89\\
 
-Validation & \textbf{Data-based} & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
+Validation & \textbf{Data-based}$^{\star}$ & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67\\
 
 \midrule
 
 Test & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42\\
 
-Test & \textbf{Data-based} & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
+Test & \textbf{Data-based}$^{\star}$ & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -168,25 +188,29 @@ The last two columns measure the change in RMSE relative to the first row of the
 
 \caption{Validation performance relative to baseline}\label{tab:daily:summaryvalidation}\par\smallskip
 
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Bold = changed from baseline\quad$\cdot$\quad $\star$ = choice at that stage\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
 
-\toprule Stage & Centers & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
+\toprule Stage & Partition & Shape & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
 
-Baseline & Equal-Width & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Baseline & Equal-Width & Triangular & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
 
-Partition & Equal-Width & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Partition & Equal-Width$^{\star}$ & Triangular & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
 
-Shape & Equal-Width & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
+Shape & Equal-Width & Triangular$^{\star}$ & Fixed & 0.6796 & 523.54 & 390.31 & 5.29 & 8.89 & +0.00 & +0.00\\
 
-Width & Equal-Width & Data-based & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Width & Equal-Width & Triangular & \textbf{Data-based}$^{\star}$ & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
 
 \midrule
 
-Combined & Equal-Width & Data-based & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Combined & Equal-Width & Triangular & \textbf{Data-based} & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
 
-Retuned & Equal-Width & Data-based & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
+Retuned & Equal-Width & Triangular & \textbf{Data-based} & 0.6877 & 516.88 & 388.48 & 5.24 & 6.67 & -6.66 & -1.27\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -196,25 +220,29 @@ In Table~\ref{tab:daily:summaryvalidation}, the combined model reduces RMSE by 6
 
 \caption{Test performance relative to baseline}\label{tab:daily:summarytest}\par\smallskip
 
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Bold = changed from baseline\quad$\cdot$\quad $\star$ = choice at that stage\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccccc@{}}
 
-\toprule Stage & Centers & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
+\toprule Stage & Partition & Shape & Width & $R^2$ & RMSE & MAE & MAPE (\%) & FB (\%) & $\Delta$ MW & $\Delta\%$\\\midrule
 
-Baseline & Equal-Width & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Baseline & Equal-Width & Triangular & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
 
-Partition & Equal-Width & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Partition & Equal-Width$^{\star}$ & Triangular & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
 
-Shape & Equal-Width & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
+Shape & Equal-Width & Triangular$^{\star}$ & Fixed & 0.6882 & 547.12 & 357.20 & 5.07 & 4.42 & +0.00 & +0.00\\
 
-Width & Equal-Width & Data-based & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Width & Equal-Width & Triangular & \textbf{Data-based}$^{\star}$ & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
 
 \midrule
 
-Combined & Equal-Width & Data-based & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Combined & Equal-Width & Triangular & \textbf{Data-based} & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
 
-Retuned & Equal-Width & Data-based & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
+Retuned & Equal-Width & Triangular & \textbf{Data-based} & 0.6779 & 556.06 & 373.06 & 5.31 & 4.97 & +8.94 & +1.63\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -233,6 +261,10 @@ Compare fixed and data-based triangles on identical equal-width centers (k=3, n=
 \begin{resulttable}
 
 \caption{Readings by load band. Percentages use the count in each row.}\label{tab:daily:labels}\par\smallskip
+
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Fixed vs. \textbf{Data-based}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -277,6 +309,10 @@ Now count forecasts. Each uses 3 earlier labels. One changed reading can affect 
 \begin{resulttable}
 
 \caption{Forecasts grouped by which method needed backoff. Both errors are RMSE in MW.}\label{tab:daily:windows}\par\smallskip
+
+Daily\quad$\cdot$\quad k=3, n=10\quad$\cdot$\quad Partition Equal-Width\quad$\cdot$\quad Shape Triangular\quad$\cdot$\quad Fixed vs. \textbf{Data-based}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -326,15 +362,19 @@ In Figure~\ref{fig:daily_grid}, the outlined cell marks the validation choice on
 
 \caption{Test RMSE (MW) at the frozen choice and at the retrospective minimum}\label{tab:daily:audit}\par\smallskip
 
+Daily\quad$\cdot$\quad Triangular\quad$\cdot$\quad Bold = changed setting\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
 
-\toprule Model & Validation pick & Test RMSE & Test minimum at & Min RMSE\\\midrule
+\toprule Model & Partition & Width & Validation pick & Test RMSE & Test best (k, n) & Min RMSE\\\midrule
 
-Baseline & k=3, n=10 & 547.12 & k=10, n=5 & 448.75\\
+Baseline & Equal-Width & Fixed & k=3, n=10 & 547.12 & \textbf{10}, \textbf{5} & 448.75\\
 
-Combined & k=3, n=10 & 556.06 & k=10, n=7 & 478.55\\
+Combined & Equal-Width & \textbf{Data-based} & k=3, n=10 & 556.06 & \textbf{10}, \textbf{7} & 478.55\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 

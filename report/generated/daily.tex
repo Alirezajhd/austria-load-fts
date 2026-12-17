@@ -8,6 +8,10 @@
 
 \caption{بهترین تنظیم مدل پایه در هر گروه مرتبه}\label{tab:daily:order}\par\smallskip
 
+روزانه\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad شکل \en{Triangular}\quad$\cdot$\quad پهنا \en{Fixed}\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccccc@{}}
@@ -16,13 +20,13 @@
 
 اعتبارسنجی & \en{FOFTS} & \en{1} & \en{5} & \en{0.4059} & \en{712.89} & \en{568.77} & \en{7.52} & \en{0.00}\\
 
-اعتبارسنجی & \en{HOFTS} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{HOFTS} & \en{\textbf{3}} & \en{\textbf{10}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
 \midrule
 
 آزمون & \en{FOFTS} & \en{1} & \en{5} & \en{0.4427} & \en{731.48} & \en{565.78} & \en{8.00} & \en{0.00}\\
 
-آزمون & \en{HOFTS} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{HOFTS} & \en{\textbf{3}} & \en{\textbf{10}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -33,6 +37,10 @@
 \begin{resulttable}
 
 \caption{خطای اعتبارسنجی مدل پایه به مگاوات، به تفکیک مرتبه و تعداد مرکز}\label{tab:daily:grid}\par\smallskip
+
+روزانه\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad شکل \en{Triangular}\quad$\cdot$\quad پهنا \en{Fixed}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -68,11 +76,15 @@
 
 \clearpage\subsection{تغییر کدام جزء مفید بود؟}
 
-هر سه مقایسه از مدل پایه با \en{k=3, n=10} شروع می‌شوند. ترتیب گزینه‌ها در اعتبارسنجی و آزمون یکسان است. نام پررنگ در هر دو بازه انتخاب اعتبارسنجی را نشان می‌دهد.
+در هر جدول فقط یک تنظیم را تغییر دادیم. مقادیر پررنگ با پایه فرق دارند. ستاره ($\star$) در هر دو بازه انتخاب اعتبارسنجی را حتی در صورت تساوی نشان می‌دهد.
 
 \begin{resulttable}
 
 \caption{افراز با مثلث‌هایی تا مرکز همسایه}\label{tab:daily:partition}\par\smallskip
+
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad شکل \en{Triangular}\quad$\cdot$\quad پهنا بر اساس فاصلهٔ همسایه\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -80,23 +92,23 @@
 
 \toprule بازه & مرکزها & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
 
-اعتبارسنجی & \textbf{\en{Equal-Width}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{Equal-Width$^{\star}$} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
-اعتبارسنجی & \en{Equal-Frequency} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
+اعتبارسنجی & \en{\textbf{Equal-Frequency}} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
 
-اعتبارسنجی & \en{K-Means} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
+اعتبارسنجی & \en{\textbf{K-Means}} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
 
-اعتبارسنجی & \en{FCM} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
+اعتبارسنجی & \en{\textbf{FCM}} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
 
 \midrule
 
-آزمون & \textbf{\en{Equal-Width}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{Equal-Width$^{\star}$} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-آزمون & \en{Equal-Frequency} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
+آزمون & \en{\textbf{Equal-Frequency}} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
 
-آزمون & \en{K-Means} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
+آزمون & \en{\textbf{K-Means}} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
 
-آزمون & \en{FCM} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
+آزمون & \en{\textbf{FCM}} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -106,29 +118,33 @@
 
 \caption{شکل تابع عضویت با مرکزهای هم‌فاصله}\label{tab:daily:shape}\par\smallskip
 
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad مقیاس ثابت $d$ و نیمه‌ارتفاع در $d/2$\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
 
 \toprule بازه & شکل & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
 
-اعتبارسنجی & \textbf{\en{Triangular}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{Triangular$^{\star}$} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
-اعتبارسنجی & \en{Trapezoidal} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{\textbf{Trapezoidal}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
-اعتبارسنجی & \en{Gaussian} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{\textbf{Gaussian}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
-اعتبارسنجی & \en{Bell-shaped} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+اعتبارسنجی & \en{\textbf{Bell-shaped}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
 \midrule
 
-آزمون & \textbf{\en{Triangular}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{Triangular$^{\star}$} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-آزمون & \en{Trapezoidal} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{\textbf{Trapezoidal}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-آزمون & \en{Gaussian} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{\textbf{Gaussian}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-آزمون & \en{Bell-shaped} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+آزمون & \en{\textbf{Bell-shaped}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -138,6 +154,10 @@
 
 \caption{پهنای مثلث با مرکزهای هم‌فاصله}\label{tab:daily:width}\par\smallskip
 
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad شکل \en{Triangular}\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
@@ -146,13 +166,13 @@
 
 اعتبارسنجی & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
 
-اعتبارسنجی & \textbf{\en{Data-based}} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+اعتبارسنجی & \en{\textbf{Data-based}$^{\star}$} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
 
 \midrule
 
 آزمون & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-آزمون & \textbf{\en{Data-based}} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+آزمون & \en{\textbf{Data-based}$^{\star}$} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -168,25 +188,29 @@
 
 \caption{اعتبارسنجی و تغییر خطا نسبت به پایه}\label{tab:daily:summaryvalidation}\par\smallskip
 
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad پررنگ یعنی تفاوت با پایه\quad$\cdot$\quad $\star$ یعنی انتخاب آن مرحله\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccccccc@{}}
 
-\toprule مرحله & افراز & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
+\toprule مرحله & افراز & شکل & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
 
-پایه & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+پایه & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
 
-افراز & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+افراز & \en{Equal-Width$^{\star}$} & \en{Triangular} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
 
-شکل & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+شکل & \en{Equal-Width} & \en{Triangular$^{\star}$} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
 
-پهنا & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+پهنا & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}$^{\star}$} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 
 \midrule
 
-ترکیب & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+ترکیب & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 
-بازتنظیم & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+بازتنظیم & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -196,25 +220,29 @@
 
 \caption{آزمون و تغییر خطا نسبت به پایه}\label{tab:daily:summarytest}\par\smallskip
 
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad پررنگ یعنی تفاوت با پایه\quad$\cdot$\quad $\star$ یعنی انتخاب آن مرحله\par\smallskip
+
+\setlength{\tabcolsep}{1.6pt}
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccccccc@{}}
 
-\toprule مرحله & افراز & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
+\toprule مرحله & افراز & شکل & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
 
-پایه & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+پایه & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
 
-افراز & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+افراز & \en{Equal-Width$^{\star}$} & \en{Triangular} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
 
-شکل & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+شکل & \en{Equal-Width} & \en{Triangular$^{\star}$} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
 
-پهنا & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+پهنا & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}$^{\star}$} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
 
 \midrule
 
-ترکیب & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+ترکیب & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
 
-بازتنظیم & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+بازتنظیم & \en{Equal-Width} & \en{Triangular} & \en{\textbf{Data-based}} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
@@ -233,6 +261,10 @@
 \begin{resulttable}
 
 \caption{تغییر برچسب بر حسب بار، درصد نسبت به تعداد همان سطر}\label{tab:daily:labels}\par\smallskip
+
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad شکل \en{Triangular}\quad$\cdot$\quad \en{Fixed vs. \textbf{Data-based}}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -277,6 +309,10 @@
 \begin{resulttable}
 
 \caption{گروه‌بندی پیش‌بینی‌ها بر اساس نیاز به عقب‌گرد، معیار \en{RMSE} بر حسب مگاوات}\label{tab:daily:windows}\par\smallskip
+
+روزانه\quad$\cdot$\quad \en{k=3, n=10}\quad$\cdot$\quad افراز \en{Equal-Width}\quad$\cdot$\quad شکل \en{Triangular}\quad$\cdot$\quad \en{Fixed vs. \textbf{Data-based}}\par\smallskip
+
+
 
 \renewcommand{\arraystretch}{1.24}
 
@@ -326,15 +362,19 @@
 
 \caption{خطای آزمون به مگاوات در انتخاب قبلی و کمینهٔ پس از مشاهدهٔ آزمون}\label{tab:daily:audit}\par\smallskip
 
+روزانه\quad$\cdot$\quad \en{Triangular}\quad$\cdot$\quad پررنگ یعنی تنظیم تغییرکرده\par\smallskip
+
+
+
 \renewcommand{\arraystretch}{1.24}
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
 
-\toprule مدل & انتخاب اعتبارسنجی & خطای آزمون & تنظیم کمینهٔ آزمون & کمترین خطا\\\midrule
+\toprule مدل & افراز & پهنا & انتخاب اعتبارسنجی & خطای آزمون & تنظیم کمینهٔ آزمون & کمترین خطا\\\midrule
 
-پایه & \en{k=3, n=10} & \en{547.12} & \en{k=10, n=5} & \en{448.75}\\
+پایه & \en{Equal-Width} & \en{Fixed} & \en{k=3, n=10} & \en{547.12} & \en{\textbf{10}}, \en{\textbf{5}} & \en{448.75}\\
 
-ترکیب & \en{k=3, n=10} & \en{556.06} & \en{k=10, n=7} & \en{478.55}\\
+ترکیب & \en{Equal-Width} & \en{\textbf{Data-based}} & \en{k=3, n=10} & \en{556.06} & \en{\textbf{10}}, \en{\textbf{7}} & \en{478.55}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 

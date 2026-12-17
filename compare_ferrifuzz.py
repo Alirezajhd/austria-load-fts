@@ -223,8 +223,14 @@ def report_section(groups, persian, *, native=False):
         ]
         for row in (project, library):
             name = ("مدل پروژه" if persian else "Project") if row is project else en("FerriFuzz")
-            model = [name, en(row["partition"]), en(row["width"])]
-            values = [str(row["k"]), str(row["n"]), f'{row["R2"]:.4f}']
+            settings = []
+            for key in ("partition", "width", "k", "n"):
+                value = str(row[key])
+                if row[key] != project[key]:
+                    value = r"\textbf{" + value + "}"
+                settings.append(en(value))
+            model = [name, *settings]
+            values = [f'{row["R2"]:.4f}']
             values += [f"{row[key]:.2f}" for key in ("RMSE", "MAE", "MAPE", "fallback_pct")]
             lines.append(" & ".join([*model, *map(en, values)]) + r"\\")
         lines += [r"\bottomrule\end{tabular*}\end{resulttable}"]
