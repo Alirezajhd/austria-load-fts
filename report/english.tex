@@ -3,7 +3,7 @@
 \usepackage{amsmath,booktabs,graphicx}
 \setlength{\parskip}{5pt}
 \setlength{\parindent}{0pt}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{2.5pt}
 \emergencystretch=2em
 \makeatletter
 \newenvironment{resulttable}{%
@@ -14,7 +14,7 @@
 \title{Fuzzy Time Series Forecasting of Austrian Electricity Load}
 \author{Fuzzy Logic Project 1}
 \date{}
-\begin{document}
+\begin{document}\raggedbottom
 \maketitle
 
 \section{Executive summary}
@@ -22,6 +22,9 @@
 
 \section{Methodology}
 \subsection{Data and evaluation}
+Austrian electricity load spans January 2016 through December 2018 for training
+(26,304 hours or 1,096 days) and January through June 2019 for testing (4,344 hours or 181 days).
+The first fit uses 24,144 hourly or 1,006 daily readings. Validation covers 2,160 hours or 90 days.
 The official chronological train and test splits were preserved. The last 90
 calendar days of official training, 3 October through 31 December 2018, were
 held out for validation. Each resolution was selected independently. A one-step
@@ -38,7 +41,13 @@ Equal-Frequency, K-Means, FCM; Triangular, Trapezoidal, Gaussian, Bell-shaped;
 Fixed, Data-based. Both resolution selections were frozen before official test
 evaluation, when configurations were refitted on all official training data.
 
-\subsection{Partitioning and membership functions}
+\subsection{Finding a result}
+Start with Tables~\ref{tab:hourly:grid} and~\ref{tab:daily:grid} for the baseline grids.
+The component comparisons start at Tables~\ref{tab:hourly:partition} and~\ref{tab:daily:partition}.
+Tables~\ref{tab:hourly:summarytest} and~\ref{tab:daily:summarytest} show how the selected changes affect test error.
+When reproducing a score, check the first target time, the use of observed history and the weighting of repeated consequents.
+
+\clearpage\subsection{Partitioning. Where do centers go?}
 The universe \(U=[\min(\mathrm{train}),\max(\mathrm{train})]\) is fitted
 independently for each run. Equal-Width places the first and last of \(n\)
 centers at the boundaries, with spacing \(d=(\max U-\min U)/(n-1)\).
@@ -55,6 +64,7 @@ seed 42, stop at a maximum center movement below \(10^{-4}\) MW or after
 300 iterations, and sort the learned centers. Duplicate centers are removed
 and filled with distinct training values farthest from the nearest current center.
 
+\subsection{Shape. How does membership fall with distance?}
 With \(z\) denoting absolute distance from the center divided by the half-width
 on the relevant side, the four shape functions are
 \[
@@ -67,7 +77,8 @@ on the relevant side, the four shape functions are
 \]
 All four shapes have membership \(0.5\) at \(z=0.5\). The shape comparison uses
 the baseline centers and the same half-membership distance.
-The data-based triangular half-width reproduces the earlier implementation:
+\subsection{Width. How far does each triangle extend?}
+The data-based triangular half-width is
 \(\max(2\sigma_j,d/4)\), where \(\sigma_j\) is the population standard
 deviation of training observations provisionally assigned to their nearest
 center \(j\). Empty and singleton groups use zero deviation. Each observation
@@ -87,18 +98,12 @@ order at a time. If none matches, it returns the last observed label's center.
 The fallback rate counts missing rules at the requested order, including
 successful backoff. Terminal cases are recorded separately in the CSV.
 
-\section{Experimental results}
+\subsection{Reading the experiments}
 The baseline and the combined model each cover all 42 pairs of
 \(k\in\{1,2,3,4,5,10,15\}\) and \(n\in\{5,7,10,15,20,30\}\).
-The partition, shape, and width comparisons hold the selected baseline's
-\(k,n\) fixed. The combined model takes the compatible validation winners,
-using the width comparison only for a triangular shape. It is first evaluated
-with baseline \(k,n\), then retuned across the same grid.
-Stars mark validation selections, including in the accompanying test tables.
-The Width column reports the triangular width strategy. A dash means that the shape
-uses its own width formula. In the summary, Combined (fixed) uses the baseline's \(k,n\).
-RMSE and MAE are in MW. MAPE and FB (fallback rate) are percentages.
-A positive RMSE change means higher error.
+Lower validation RMSE selects the model. RMSE and MAE are in MW.
+MAPE and the full-order miss rate (FB) are percentages.
+The width comparison applies only if the selected shape is triangular.
 
 \input{generated_english/hourly}
 \input{generated_english/daily}
@@ -106,18 +111,22 @@ A positive RMSE change means higher error.
 \section{Conclusion}
 \input{generated_english/conclusion}
 
+All assignment models were implemented from scratch. The following external benchmark is supplementary.
 \input{ferrifuzz_en}
 
-\appendix
-\section{Full results and model artifacts}
-For each resolution, \texttt{results/} contains an \texttt{experiments.csv}
-with separate validation and test rows for every evaluated configuration.
-The \texttt{baseline} and \texttt{combined\_tuned} stages each contain 42
-rows per split. The \texttt{selected\_on\_validation} field marks frozen
-selections. The three- and six-stage summaries, coverage diagnostics,
-shape agreement, frozen configuration, and predictions are included
-in the same directory. The fitted centers and widths are in
-\texttt{selected\_model.json}; \texttt{selected\_rules.csv} exports all
-orders used by the selected model, with zero-based labels, frequencies,
-and forecasts. Membership plots appear in the results sections.
+\clearpage\appendix
+\section{Final configurations and full grids}
+The hourly model uses K-Means with neighbor spacing, 30 centers and order 5.
+The daily model uses equally spaced centers with data-based width, 10 centers and order 3.
+Both use triangular membership. Each resolution directory under \texttt{results/} contains
+\texttt{selected\_model.json} with the fitted universe, centers and widths.
+In \texttt{experiments.csv}, select \texttt{baseline} or \texttt{combined\_tuned} and one split
+to obtain all 42 rows with the four metrics and fallback rates.
+The \texttt{selected\_on\_validation} field marks the frozen choice.
+\section{Final fuzzy rules}
+Each \texttt{selected\_rules.csv} lists order, antecedent tuple, consequent label, frequency and
+weighted forecast in MW. Labels start at zero and follow increasing center order. Lower orders
+are included for backoff.
+\section{Membership functions}
+Figures~\ref{fig:hourly_membership} and~\ref{fig:daily_membership} show the final fitted curves.
 \end{document}

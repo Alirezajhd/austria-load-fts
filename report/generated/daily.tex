@@ -1,414 +1,343 @@
-\section{نتایج سری روزانه}
+\clearpage\section{نتایج سری روزانه}
 
-در اعتبارسنجی، برازش روی \en{1006} مشاهده از \en{2016-01-01 00:00:00} تا \en{2018-10-02 00:00:00} انجام شد. بازهٔ هدف \en{2018-10-03 00:00:00} تا \en{2018-12-31 00:00:00} با \en{90} مشاهده بود.
+\subsection{برای مدل پایه چند مشاهدهٔ قبلی لازم است؟}
 
-در تست، برازش روی \en{1096} مشاهده از \en{2016-01-01 00:00:00} تا \en{2018-12-31 00:00:00} انجام شد. بازهٔ هدف \en{2019-01-01 00:00:00} تا \en{2019-06-30 00:00:00} با \en{181} مشاهده بود.
-
-\(\star\) سطر منتخب اعتبارسنجی را نشان می‌دهد. خط تیره در ستون پهنا یعنی پهنای مثلث برای آن شکل کاربرد ندارد. \en{FB} نرخ نبود قاعده در مرتبهٔ اصلی است. تغییر با علامت مثبت به معنی افزایش خطاست.
-
-جدول~\ref{tab:daily:baseline:validation} نتیجهٔ اعتبارسنجی برای خط پایهٔ تنظیم‌شده را نشان می‌دهد.
+در مدل پایه با مرکزهای هم‌فاصله و مثلث‌های با پهنای ثابت، هفت مرتبه و شش تعداد مجموعه را آزمودیم. مدل مرتبهٔ اول یک مشاهدهٔ قبلی دارد و شش تنظیم ممکن داشت. مدل مرتبهٔ بالاتر از چند مشاهده استفاده می‌کند و ۳۶ تنظیم داشت. از هر گروه تنظیم با کمترین خطای اعتبارسنجی را آوردیم.
 
 \begin{resulttable}
-\caption{خط پایهٔ تنظیم‌شده در اعتبارسنجی، سری روزانه}\label{tab:daily:baseline:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول~\ref{tab:daily:baseline:test} نتیجهٔ تست برای خط پایهٔ تنظیم‌شده را نشان می‌دهد.
+\caption{بهترین تنظیم مدل پایه در هر گروه مرتبه}\label{tab:daily:order}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccccc@{}}
+
+\toprule بازه & گروه & \en{k} & \en{n} & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+
+اعتبارسنجی & \en{FOFTS} & \en{1} & \en{5} & \en{0.4059} & \en{712.89} & \en{568.77} & \en{7.52} & \en{0.00}\\
+
+اعتبارسنجی & \en{HOFTS} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+\midrule
+
+آزمون & \en{FOFTS} & \en{1} & \en{5} & \en{0.4427} & \en{731.48} & \en{565.78} & \en{8.00} & \en{0.00}\\
+
+آزمون & \en{HOFTS} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:order} مدل مرتبهٔ بالاتر با \en{k=3, n=10} برنده شد. خطای \en{RMSE} آزمون از \en{731.48} به \en{547.12} مگاوات رسید و میانگین خطای مطلق هم کمتر شد، هرچند در \en{8} مورد از \en{181} پیش‌بینی، قاعدهٔ کامل پیدا نشد. هر گروه تعداد مجموعه‌هایش را جداگانه انتخاب کرد.
+
+\subsection{کدام خانهٔ شبکه انتخاب شد و چرا؟}
 
 \begin{resulttable}
-\caption{خط پایهٔ تنظیم‌شده در تست، سری روزانه}\label{tab:daily:baseline:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+
+\caption{خطای اعتبارسنجی مدل پایه به مگاوات، به تفکیک مرتبه و تعداد مرکز}\label{tab:daily:grid}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccccc@{}}
+
+\toprule \en{k} & \en{n=5} & \en{n=7} & \en{n=10} & \en{n=15} & \en{n=20} & \en{n=30} & میانگین\\\midrule
+
+\en{1} & \en{712.89} & \en{716.66} & \en{723.09} & \en{733.03} & \en{734.75} & \en{760.67} & \en{730.18}\\
+
+\en{2} & \en{669.49} & \en{750.70} & \en{642.50} & \en{629.33} & \en{704.50} & \en{792.51} & \en{698.17}\\
+
+\en{3} & \en{643.97} & \en{690.56} & \textbf{\en{523.54}} & \en{605.65} & \en{720.51} & \en{803.92} & \en{664.69}\\
+
+\en{4} & \en{607.04} & \en{681.36} & \en{538.81} & \en{618.59} & \en{731.01} & \en{803.68} & \en{663.42}\\
+
+\en{5} & \en{549.79} & \en{674.88} & \en{539.66} & \en{618.23} & \en{730.21} & \en{803.68} & \en{652.74}\\
+
+\en{10} & \en{556.54} & \en{646.33} & \en{540.56} & \en{618.23} & \en{729.55} & \en{803.68} & \en{649.15}\\
+
+\en{15} & \en{555.55} & \en{646.33} & \en{540.56} & \en{618.23} & \en{729.55} & \en{803.68} & \en{648.98}\\
+
 \midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول کامل هر ۴۲ ترکیب در پیوست CSV آمده است. نقشهٔ شبکه در شکل~\ref{fig:daily:grid} دیده می‌شود.
+میانگین & \en{613.61} & \en{686.69} & \en{578.39} & \en{634.47} & \en{725.73} & \en{795.98} & \en{672.48}\\
 
-جدول~\ref{tab:daily:partition:validation} نتیجهٔ اعتبارسنجی برای پارتیشن‌بندی را نشان می‌دهد.
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:grid} کمترین خطای یک خانه یعنی \en{523.54} مگاوات ملاک است. میانگین هر سطر برای مقایسهٔ مرتبه‌ها و میانگین هر ستون برای مقایسهٔ تعداد مرکزهاست. در سری روزانه از ده مرکز به بعد میانگین خطا بالا رفت. با دادهٔ کمتر ممکن است نمونه‌های هر الگو کم شوند.
+
+\subsection{کنترل اولین پیش‌بینی آزمون}
+
+مدل پایه را روی کل \en{1096} مشاهدهٔ آموزش برازش کردیم. با \en{3} مقدار آخر، برای نیمه‌شب اول ژانویهٔ ۲۰۱۹ قاعدهٔ مرتبهٔ \en{3} مقدار \en{6575.42} مگاوات را پیش‌بینی کرد. بار واقعی \en{6489.00} بود. حذف ابتدای آزمون، مجموعهٔ نقاط ارزیابی را عوض می‌کند.
+
+\clearpage\subsection{تغییر کدام جزء مفید بود؟}
+
+هر سه مقایسه از مدل پایه با \en{k=3, n=10} شروع می‌شوند. ترتیب گزینه‌ها در اعتبارسنجی و آزمون یکسان است. نام پررنگ در هر دو بازه انتخاب اعتبارسنجی را نشان می‌دهد.
 
 \begin{resulttable}
-\caption{پارتیشن‌بندی در اعتبارسنجی، سری روزانه}\label{tab:daily:partition:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\en{Equal-Frequency} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
-\en{K-Means} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
-\en{FCM} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول~\ref{tab:daily:partition:test} نتیجهٔ تست برای پارتیشن‌بندی را نشان می‌دهد.
+\caption{افراز با مثلث‌هایی تا مرکز همسایه}\label{tab:daily:partition}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
+
+\toprule بازه & مرکزها & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+
+اعتبارسنجی & \textbf{\en{Equal-Width}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+اعتبارسنجی & \en{Equal-Frequency} & \en{0.3073} & \en{769.74} & \en{551.07} & \en{7.29} & \en{15.56}\\
+
+اعتبارسنجی & \en{K-Means} & \en{0.5936} & \en{589.59} & \en{432.87} & \en{5.84} & \en{17.78}\\
+
+اعتبارسنجی & \en{FCM} & \en{0.6332} & \en{560.17} & \en{405.80} & \en{5.46} & \en{15.56}\\
+
+\midrule
+
+آزمون & \textbf{\en{Equal-Width}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+آزمون & \en{Equal-Frequency} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
+
+آزمون & \en{K-Means} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
+
+آزمون & \en{FCM} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:partition} روش \en{Equal-Width} با \en{523.54} مگاوات برندهٔ اعتبارسنجی بود. در آزمون \en{K-Means} با \en{453.84} کمترین خطا را داشت. انتخاب را تغییر ندادیم.
 
 \begin{resulttable}
-\caption{پارتیشن‌بندی در تست، سری روزانه}\label{tab:daily:partition:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+
+\caption{شکل تابع عضویت با مرکزهای هم‌فاصله}\label{tab:daily:shape}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
+
+\toprule بازه & شکل & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+
+اعتبارسنجی & \textbf{\en{Triangular}} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+اعتبارسنجی & \en{Trapezoidal} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+اعتبارسنجی & \en{Gaussian} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+اعتبارسنجی & \en{Bell-shaped} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
 \midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\en{Equal-Frequency} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.7016} & \en{535.27} & \en{378.70} & \en{5.36} & \en{8.29}\\
-\en{K-Means} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.7855} & \en{453.84} & \en{318.05} & \en{4.59} & \en{3.87}\\
-\en{FCM} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6879} & \en{547.38} & \en{381.18} & \en{5.35} & \en{6.08}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+آزمون & \textbf{\en{Triangular}} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
 
-جدول~\ref{tab:daily:shape:validation} نتیجهٔ اعتبارسنجی برای شکل عضویت را نشان می‌دهد.
+آزمون & \en{Trapezoidal} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+آزمون & \en{Gaussian} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+آزمون & \en{Bell-shaped} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:shape} هر چهار شکل مساوی‌اند. درجه‌ها فرق دارند ولی برچسب بیشینه در تمام نمونه‌ها یکسان است. در نتیجه قواعد و پیش‌بینی‌ها تغییر نکردند. طبق ترتیب رفع تساوی مثلثی انتخاب شد.
 
 \begin{resulttable}
-\caption{شکل عضویت در اعتبارسنجی، سری روزانه}\label{tab:daily:shape:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\en{Equal-Width} & \en{Trapezoidal} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\en{Equal-Width} & \en{Gaussian} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\en{Equal-Width} & \en{Bell-shaped} & — & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول~\ref{tab:daily:shape:test} نتیجهٔ تست برای شکل عضویت را نشان می‌دهد.
+\caption{پهنای مثلث با مرکزهای هم‌فاصله}\label{tab:daily:width}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
+
+\toprule بازه & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+
+اعتبارسنجی & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
+
+اعتبارسنجی & \textbf{\en{Data-based}} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
+
+\midrule
+
+آزمون & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
+
+آزمون & \textbf{\en{Data-based}} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:width} پهنای \en{Data-based} کمترین خطای اعتبارسنجی را در هر دو معیار \en{RMSE} و \en{MAE} داشت. در آزمون رتبهٔ دو گزینه در هر دو معیار برعکس شد.
+
+\clearpage\subsection{آیا ترکیب انتخاب‌ها بهتر شد؟}
+
+تمام سطرها تابع مثلثی و \en{k=3, n=10} دارند. در سطرهای دوم تا چهارم فقط یک جزء می‌تواند تغییر کند. سطر پنجم سه انتخاب را کنار هم قرار می‌دهد. در سطر ششم جست‌وجوی مجدد ۴۲ ترکیب همان مرتبه و تعداد مرکز را برگرداند.
+
+دو ستون آخر تغییر خطا نسبت به سطر اول همان جدول را به مگاوات و درصد نشان می‌دهند. عدد منفی یعنی کاهش خطا. تفریق پیش از گرد کردن انجام شده و ممکن است با تفریق اعداد جدول یک صدم فرق کند.
 
 \begin{resulttable}
-\caption{شکل عضویت در تست، سری روزانه}\label{tab:daily:shape:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+
+\caption{اعتبارسنجی و تغییر خطا نسبت به پایه}\label{tab:daily:summaryvalidation}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccccccc@{}}
+
+\toprule مرحله & افراز & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
+
+پایه & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+
+افراز & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+
+شکل & \en{Equal-Width} & \en{Fixed} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
+
+پهنا & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
+
 \midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\en{Equal-Width} & \en{Trapezoidal} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\en{Equal-Width} & \en{Gaussian} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\en{Equal-Width} & \en{Bell-shaped} & — & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+ترکیب & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 
-جمع اختلاف برچسب میان شش زوج شکل در هر دو برازش \en{0} و در دو بازهٔ هدف \en{0} بود.
+بازتنظیم & \en{Equal-Width} & \en{Data-based} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
 
-جدول~\ref{tab:daily:width:validation} نتیجهٔ اعتبارسنجی برای عرض مثلث را نشان می‌دهد.
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:summaryvalidation} ترکیب، خطا را \en{6.66} مگاوات کم کرد و خطاهای مطلق و درصدی هم کاهش یافتند.
 
 \begin{resulttable}
-\caption{عرض مثلث در اعتبارسنجی، سری روزانه}\label{tab:daily:width:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول~\ref{tab:daily:width:test} نتیجهٔ تست برای عرض مثلث را نشان می‌دهد.
+\caption{آزمون و تغییر خطا نسبت به پایه}\label{tab:daily:summarytest}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rccccccccc@{}}
+
+\toprule مرحله & افراز & پهنا & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)} & \en{$\Delta$ MW} & \en{$\Delta\%$}\\\midrule
+
+پایه & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+
+افراز & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+
+شکل & \en{Equal-Width} & \en{Fixed} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
+
+پهنا & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+
+\midrule
+
+ترکیب & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+
+بازتنظیم & \en{Equal-Width} & \en{Data-based} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:summarytest} خطا \en{8.94} مگاوات بیشتر شد. خطاهای مطلق و درصدی هم بالاتر رفتند و ضریب تعیین پایه بهتر بود.
+
+\subsection{با حذف کدام تغییر به پایه برمی‌گردیم؟}
+
+فقط پهنای مثلث تغییر کرد. بازگرداندن پهنای ثابت همان مدل پایه را می‌دهد. مدل داده‌محور در اعتبارسنجی ۶ بار در برابر ۸ بار و در آزمون ۹ بار در برابر ۸ بار عقب‌گرد کرد. در ادامه خطا را حتی در صورت وجود قاعده برای هر دو مدل بررسی می‌کنیم.
+
+اعتبارسنجی سه ماه پایانی سال و آزمون شش ماه نخست سال بعد را پوشش می‌دهد. مزیت کوچک یک دوره ممکن است پس از برازش مجدد پایدار نماند. این آزمایش اثر فصل را به تنهایی اثبات نمی‌کند.
+
+\clearpage\subsection{بررسی پهنا، کدام مشاهده‌ها تغییر برچسب دادند؟}
+
+برای هر مقدار بار، با مرکزهای هم‌فاصله و \en{k=3, n=10} دو برچسب می‌سازیم، یکی با پهنای ثابت و دیگری با پهنای داده‌محور. تغییر یعنی دو برچسب متفاوت‌اند. صفر یعنی درون دامنه هیچ عضویت مثبتی وجود نداشت و نزدیک‌ترین مرکز را به کار بردیم. پنج بازه فقط برای دسته‌بندی بار هستند.
 
 \begin{resulttable}
-\caption{عرض مثلث در تست، سری روزانه}\label{tab:daily:width:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
+
+\caption{تغییر برچسب بر حسب بار، درصد نسبت به تعداد همان سطر}\label{tab:daily:labels}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccc@{}}
+
+\toprule بازه & بار (مگاوات) & تعداد & تغییر & درصد تغییر & صفر ثابت & صفر داده‌محور\\\midrule
+
+اعتبارسنجی & \en{5114.5--5991.1} & \en{3} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+
+اعتبارسنجی & \en{5991.1--6867.6} & \en{19} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+
+اعتبارسنجی & \en{6867.6--7744.1} & \en{35} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+
+اعتبارسنجی & \en{7744.1--8620.7} & \en{16} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
+
+اعتبارسنجی & \en{8620.7--9497.2} & \en{17} & \en{1} & \en{5.88} & \en{0} & \en{0}\\
+
+اعتبارسنجی & کل & \en{90} & \en{1} & \en{1.11} & \en{0} & \en{0}\\
+
 \midrule
-\en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی \en{R2} \en{0.0081} افزایش، \en{RMSE} \en{6.66} مگاوات کاهش، \en{MAE} \en{1.83} مگاوات کاهش، \en{MAPE} \en{0.05} واحد درصد کاهش، \en{Fallback} \en{2.22} واحد درصد کاهش و در تست \en{R2} \en{0.0103} کاهش، \en{RMSE} \en{8.94} مگاوات افزایش، \en{MAE} \en{15.86} مگاوات افزایش، \en{MAPE} \en{0.24} واحد درصد افزایش، \en{Fallback} \en{0.55} واحد درصد افزایش. جهت یا وجود تغییر خطا در تست با اعتبارسنجی فرق داشت.
+آزمون & \en{5114.5--5991.1} & \en{26} & \en{1} & \en{3.85} & \en{0} & \en{1}\\
 
-اثر عرض داده‌محور در اعتبارسنجی نسبت به ثابت شامل \en{R2} \en{0.0081} افزایش، \en{RMSE} \en{6.66} مگاوات کاهش، \en{MAE} \en{1.83} مگاوات کاهش، \en{MAPE} \en{0.05} واحد درصد کاهش، \en{Fallback} \en{2.22} واحد درصد کاهش بود.
+آزمون & \en{5991.1--6867.6} & \en{18} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
 
-اثر عرض داده‌محور در تست نسبت به ثابت شامل \en{R2} \en{0.0103} کاهش، \en{RMSE} \en{8.94} مگاوات افزایش، \en{MAE} \en{15.86} مگاوات افزایش، \en{MAPE} \en{0.24} واحد درصد افزایش، \en{Fallback} \en{0.55} واحد درصد افزایش بود.
+آزمون & \en{6867.6--7744.1} & \en{72} & \en{5} & \en{6.94} & \en{0} & \en{0}\\
 
-جدول~\ref{tab:daily:combined_fixed:validation} نتیجهٔ اعتبارسنجی برای ترکیب با تنظیم پایه را نشان می‌دهد.
+آزمون & \en{7744.1--8620.7} & \en{42} & \en{1} & \en{2.38} & \en{0} & \en{0}\\
+
+آزمون & \en{8620.7--9497.2} & \en{23} & \en{1} & \en{4.35} & \en{0} & \en{0}\\
+
+آزمون & کل & \en{181} & \en{8} & \en{4.42} & \en{0} & \en{1}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:labels} از \en{90} مشاهدهٔ اعتبارسنجی، \en{1} و از \en{181} مشاهدهٔ آزمون، \en{8} برچسب تغییر کرد. فقط یک مشاهدهٔ آزمون با پهنای داده‌محور در همهٔ توابع عضویت صفر داشت.
+
+\subsection{بررسی پهنا، کدام مدل قاعدهٔ کامل نداشت؟}
+
+این بار واحد شمارش یک پیش‌بینی با \en{3} برچسب قبلی است. یک برچسب می‌تواند در چند پنجره ظاهر شود. نبود قاعده یعنی عقب‌گرد. دو خطای هر سطر روی دقیقاً همان پنجره‌ها محاسبه شده‌اند.
 
 \begin{resulttable}
-\caption{ترکیب با تنظیم پایه در اعتبارسنجی، سری روزانه}\label{tab:daily:combined_fixed:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-جدول~\ref{tab:daily:combined_fixed:test} نتیجهٔ تست برای ترکیب با تنظیم پایه را نشان می‌دهد.
+\caption{گروه‌بندی پیش‌بینی‌ها بر اساس نیاز به عقب‌گرد، معیار \en{RMSE} بر حسب مگاوات}\label{tab:daily:windows}\par\smallskip
+
+\renewcommand{\arraystretch}{1.24}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
+
+\toprule بازه & عقب‌گرد کدام مدل؟ & پنجره‌ها & خطای ثابت & خطای داده‌محور\\\midrule
+
+اعتبارسنجی & هیچ‌کدام & \en{80} & \en{485.13} & \en{485.15}\\
+
+اعتبارسنجی & فقط ثابت & \en{4} & \en{495.59} & \en{630.96}\\
+
+اعتبارسنجی & فقط داده‌محور & \en{2} & \en{508.86} & \en{430.95}\\
+
+اعتبارسنجی & هر دو & \en{4} & \en{1041.62} & \en{901.59}\\
+
+\midrule
+
+آزمون & هیچ‌کدام & \en{169} & \en{514.38} & \en{524.46}\\
+
+آزمون & فقط ثابت & \en{3} & \en{970.78} & \en{469.13}\\
+
+آزمون & فقط داده‌محور & \en{4} & \en{239.12} & \en{799.85}\\
+
+آزمون & هر دو & \en{5} & \en{1132.27} & \en{1119.05}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+در جدول~\ref{tab:daily:windows} چهار پنجرهٔ آزمون که فقط مدل داده‌محور عقب‌گرد کرد افزایش خطای زیادی دارند. در ۱۶۹ پنجره با دو قاعدهٔ کامل هم خطا بیشتر است. گروه‌های کوچک برای نتیجه‌گیری علّی کافی نیستند.
+
+\clearpage\subsection{پیش‌بینی روی دورهٔ آزمون}
+
+\begin{figure}[!ht]\centering\includegraphics[width=.94\linewidth]{figures/daily_predictions.png}\caption{بار واقعی و پیش‌بینی مدل منتخب در آزمون رسمی}\label{fig:daily_predictions}\end{figure}
+
+شکل~\ref{fig:daily_predictions} تغییرات ۱۸۱ روز را نشان می‌دهد. اینجا یک گام معادل یک روز است و افق پیش‌بینی با سری ساعتی فرق دارد.
+
+\begin{figure}[!ht]\centering\includegraphics[width=.94\linewidth]{figures/daily_membership.png}\caption{توابع عضویت نهایی پس از برازش روی کل آموزش}\label{fig:daily_membership}\end{figure}
+
+شکل~\ref{fig:daily_membership} نگاشت مقدار بار به \en{10} مجموعهٔ منتخب را نشان می‌دهد.
+
+\clearpage\subsection{آیا کمینهٔ شبکه در آزمون هم تکرار شد؟}
+
+\begin{figure}[!ht]\centering\includegraphics[width=.94\linewidth]{figures/daily_grid.png}\caption{خطا به مگاوات، بالا پایه و پایین ترکیب، چپ اعتبارسنجی و راست آزمون}\label{fig:daily_grid}\end{figure}
+
+در شکل~\ref{fig:daily_grid} کادر هر دو ستون انتخاب اعتبارسنجی را نشان می‌دهد. مقیاس رنگ هر پنل جداست. برای مقایسهٔ بین پنل‌ها عدد خانه‌ها را بخوانید.
 
 \begin{resulttable}
-\caption{ترکیب با تنظیم پایه در تست، سری روزانه}\label{tab:daily:combined_fixed:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
 
-در مقایسه با خط پایهٔ تنظیم‌شده، در اعتبارسنجی \en{R2} \en{0.0081} افزایش، \en{RMSE} \en{6.66} مگاوات کاهش، \en{MAE} \en{1.83} مگاوات کاهش، \en{MAPE} \en{0.05} واحد درصد کاهش، \en{Fallback} \en{2.22} واحد درصد کاهش و در تست \en{R2} \en{0.0103} کاهش، \en{RMSE} \en{8.94} مگاوات افزایش، \en{MAE} \en{15.86} مگاوات افزایش، \en{MAPE} \en{0.24} واحد درصد افزایش، \en{Fallback} \en{0.55} واحد درصد افزایش. جهت یا وجود تغییر خطا در تست با اعتبارسنجی فرق داشت.
+\caption{خطای آزمون به مگاوات در انتخاب قبلی و کمینهٔ پس از مشاهدهٔ آزمون}\label{tab:daily:audit}\par\smallskip
 
-جدول~\ref{tab:daily:combined_tuned:validation} نتیجهٔ اعتبارسنجی برای ترکیب بازتنظیم‌شده را نشان می‌دهد.
+\renewcommand{\arraystretch}{1.24}
 
-\begin{resulttable}
-\caption{ترکیب بازتنظیم‌شده در اعتبارسنجی، سری روزانه}\label{tab:daily:combined_tuned:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccc@{}}
 
-جدول~\ref{tab:daily:combined_tuned:test} نتیجهٔ تست برای ترکیب بازتنظیم‌شده را نشان می‌دهد.
+\toprule مدل & انتخاب اعتبارسنجی & خطای آزمون & تنظیم کمینهٔ آزمون & کمترین خطا\\\midrule
 
-\begin{resulttable}
-\caption{ترکیب بازتنظیم‌شده در تست، سری روزانه}\label{tab:daily:combined_tuned:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
+پایه & \en{k=3, n=10} & \en{547.12} & \en{k=10, n=5} & \en{448.75}\\
 
-در مقایسه با ترکیب با تنظیم پایه، در اعتبارسنجی هر پنج مقدار در دقت گزارش یکسان‌اند و در تست هر پنج مقدار در دقت گزارش یکسان‌اند. جهت تغییر خطا در دو بازه یکسان بود.
+ترکیب & \en{k=3, n=10} & \en{556.06} & \en{k=10, n=7} & \en{478.55}\\
 
-جدول~\ref{tab:daily:summary:validation} شش انتخاب اعتبارسنجی را در اعتبارسنجی کنار هم قرار می‌دهد.
+\bottomrule\end{tabular*}\end{resulttable}
 
-\begin{resulttable}
-\caption{جمع‌بندی شش مرحله در اعتبارسنجی}\label{tab:daily:summary:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rcccccccccccc@{}}
-\toprule
-مرحله & افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & \en{$\Delta$ MW} & \en{$\Delta$\%}\\
-\midrule
-خط پایهٔ تنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-افراز منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-شکل منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89} & \en{+0.00} & \en{+0.00}\\
-پهنای منتخب & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
-ترکیب با تنظیم پایه & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
-ترکیب بازتنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67} & \en{-6.66} & \en{-1.27}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
+در جدول~\ref{tab:daily:audit} خطای اول عملکرد انتخاب از پیش تعیین‌شده است. ستون آخر کمترین خطایی است که پس از دیدن کل آزمون پیدا می‌شود. اگر دو گزارش یکی از هر ستون استفاده کنند، حتی با کد یکسان ممکن است جواب متفاوت باشد. آزمون در انتخاب مدل نقشی نداشت.
 
-تفاوت تنظیم مجدد با حالت ثابت در این سری شامل هر پنج مقدار در دقت گزارش یکسان‌اند بود.
-
-جدول~\ref{tab:daily:summary:test} شش انتخاب اعتبارسنجی را در تست کنار هم قرار می‌دهد.
-
-\begin{resulttable}
-\caption{جمع‌بندی شش مرحله در تست}\label{tab:daily:summary:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rcccccccccccc@{}}
-\toprule
-مرحله & افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB} & \en{$\Delta$ MW} & \en{$\Delta$\%}\\
-\midrule
-خط پایهٔ تنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-افراز منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-شکل منتخب & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42} & \en{+0.00} & \en{+0.00}\\
-پهنای منتخب & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
-ترکیب با تنظیم پایه & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
-ترکیب بازتنظیم‌شده & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97} & \en{+8.94} & \en{+1.63}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-تفاوت تنظیم مجدد با حالت ثابت در این سری شامل هر پنج مقدار در دقت گزارش یکسان‌اند بود.
-
-در جدول~\ref{tab:daily:ablation:validation} هر جزء تغییرکرده جداگانه به مقدار پایه برگردانده شد.
-
-\begin{resulttable}
-\caption{حذف مؤلفه در اعتبارسنجی با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:daily:ablation:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6877} & \en{516.88} & \en{388.48} & \en{5.24} & \en{6.67}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-نتیجهٔ بازگشت به پایه شامل \en{R2} \en{0.0081} کاهش، \en{RMSE} \en{6.66} مگاوات افزایش، \en{MAE} \en{1.83} مگاوات افزایش، \en{MAPE} \en{0.05} واحد درصد افزایش، \en{Fallback} \en{2.22} واحد درصد افزایش بود.
-
-در جدول~\ref{tab:daily:ablation:test} هر جزء تغییرکرده جداگانه به مقدار پایه برگردانده شد.
-
-\begin{resulttable}
-\caption{حذف مؤلفه در تست با مرتبه و تعداد مجموعهٔ ثابت}\label{tab:daily:ablation:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-نتیجهٔ بازگشت به پایه شامل \en{R2} \en{0.0103} افزایش، \en{RMSE} \en{8.94} مگاوات کاهش، \en{MAE} \en{15.86} مگاوات کاهش، \en{MAPE} \en{0.24} واحد درصد کاهش، \en{Fallback} \en{0.55} واحد درصد کاهش بود.
-
-\subsection{مقایسهٔ \en{FOFTS} و \en{HOFTS}}
-
-جدول~\ref{tab:daily:order:validation} مقایسهٔ بهترین دو خانوادهٔ خط پایه در اعتبارسنجی است.
-
-\begin{resulttable}
-\caption{بهترین مرتبهٔ اول و بالاتر در اعتبارسنجی}\label{tab:daily:order:validation}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{1} & \en{5} & \en{0.4059} & \en{712.89} & \en{568.77} & \en{7.52} & \en{0.00}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6796} & \en{523.54} & \en{390.31} & \en{5.29} & \en{8.89}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-تغییر با مرتبهٔ بالاتر شامل \en{R2} \en{0.2737} افزایش، \en{RMSE} \en{189.36} مگاوات کاهش، \en{MAE} \en{178.47} مگاوات کاهش، \en{MAPE} \en{2.23} واحد درصد کاهش، \en{Fallback} \en{8.89} واحد درصد افزایش بود.
-
-جدول~\ref{tab:daily:order:test} مقایسهٔ بهترین دو خانوادهٔ خط پایه در تست است.
-
-\begin{resulttable}
-\caption{بهترین مرتبهٔ اول و بالاتر در تست}\label{tab:daily:order:test}\par\smallskip
-\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{@{}rccccccccc@{}}
-\toprule
-افراز & شکل & پهنای مثلث & \en{k} & \en{n} & \en{R2} & \en{RMSE} & \en{MAE} & \en{MAPE} & \en{FB}\\
-\midrule
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{1} & \en{5} & \en{0.4427} & \en{731.48} & \en{565.78} & \en{8.00} & \en{0.00}\\
-\en{Equal-Width}\(\star\) & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{0.6882} & \en{547.12} & \en{357.20} & \en{5.07} & \en{4.42}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-تغییر با مرتبهٔ بالاتر شامل \en{R2} \en{0.2455} افزایش، \en{RMSE} \en{184.36} مگاوات کاهش، \en{MAE} \en{208.58} مگاوات کاهش، \en{MAPE} \en{2.93} واحد درصد کاهش، \en{Fallback} \en{4.42} واحد درصد افزایش بود.
-
-\subsection{تشخیص اثر عرض داده‌محور}
-
-جدول~\ref{tab:daily:labels:validation} تغییر برچسب و پوشش را در اعتبارسنجی بر حسب بازهٔ بار نشان می‌دهد.
-
-\begin{resulttable}
-\caption{برچسب و پوشش در اعتبارسنجی}\label{tab:daily:labels:validation}\par\smallskip
-\begin{tabular}{@{}rccccc@{}}
-\toprule
-بازهٔ بار & تعداد & تغییر & درصد & صفر ثابت & صفر داده‌محور\\
-\midrule
-\en{5114.5–5991.1} & \en{3} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
-\en{5991.1–6867.6} & \en{19} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
-\en{6867.6–7744.1} & \en{35} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
-\en{7744.1–8620.7} & \en{16} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
-\en{8620.7–9497.2} & \en{17} & \en{1} & \en{5.88} & \en{0} & \en{0}\\
-\en{Below U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
-\en{Above U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
-\en{All} & \en{90} & \en{1} & \en{1.11} & \en{0} & \en{0}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-جدول~\ref{tab:daily:windows:validation} خطا را روی همان پنجره‌ها در اعتبارسنجی مقایسه می‌کند.
-
-\begin{resulttable}
-\caption{خطای پنجره‌ها در اعتبارسنجی، بر حسب مگاوات}\label{tab:daily:windows:validation}\par\smallskip
-\begin{tabular}{@{}rccc@{}}
-\toprule
-وضعیت قاعدهٔ اصلی & تعداد & عرض ثابت & عرض داده‌محور\\
-\midrule
-هردو قاعده داشتند & \en{80} & \en{485.13} & \en{485.15}\\
-فقط ثابت عقب‌گرد کرد & \en{4} & \en{495.59} & \en{630.96}\\
-فقط داده‌محور عقب‌گرد کرد & \en{2} & \en{508.86} & \en{430.95}\\
-هردو عقب‌گرد کردند & \en{4} & \en{1041.62} & \en{901.59}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-جدول~\ref{tab:daily:labels:test} تغییر برچسب و پوشش را در تست بر حسب بازهٔ بار نشان می‌دهد.
-
-\begin{resulttable}
-\caption{برچسب و پوشش در تست}\label{tab:daily:labels:test}\par\smallskip
-\begin{tabular}{@{}rccccc@{}}
-\toprule
-بازهٔ بار & تعداد & تغییر & درصد & صفر ثابت & صفر داده‌محور\\
-\midrule
-\en{5114.5–5991.1} & \en{26} & \en{1} & \en{3.85} & \en{0} & \en{1}\\
-\en{5991.1–6867.6} & \en{18} & \en{0} & \en{0.00} & \en{0} & \en{0}\\
-\en{6867.6–7744.1} & \en{72} & \en{5} & \en{6.94} & \en{0} & \en{0}\\
-\en{7744.1–8620.7} & \en{42} & \en{1} & \en{2.38} & \en{0} & \en{0}\\
-\en{8620.7–9497.2} & \en{23} & \en{1} & \en{4.35} & \en{0} & \en{0}\\
-\en{Below U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
-\en{Above U} & \en{0} & \en{0} & — & \en{0} & \en{0}\\
-\en{All} & \en{181} & \en{8} & \en{4.42} & \en{0} & \en{1}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-جدول~\ref{tab:daily:windows:test} خطا را روی همان پنجره‌ها در تست مقایسه می‌کند.
-
-\begin{resulttable}
-\caption{خطای پنجره‌ها در تست، بر حسب مگاوات}\label{tab:daily:windows:test}\par\smallskip
-\begin{tabular}{@{}rccc@{}}
-\toprule
-وضعیت قاعدهٔ اصلی & تعداد & عرض ثابت & عرض داده‌محور\\
-\midrule
-هردو قاعده داشتند & \en{169} & \en{514.38} & \en{524.46}\\
-فقط ثابت عقب‌گرد کرد & \en{3} & \en{970.78} & \en{469.13}\\
-فقط داده‌محور عقب‌گرد کرد & \en{4} & \en{239.12} & \en{799.85}\\
-هردو عقب‌گرد کردند & \en{5} & \en{1132.27} & \en{1119.05}\\
-\bottomrule
-\end{tabular}
-\end{resulttable}
-
-تفاوت خطای گروهی حتی در پنجره‌های دارای قاعده در هر دو مدل می‌تواند با تغییر برچسب ورودی یا تغییر فراوانی پیامدهای یادگرفته‌شده سازگار باشد. تعداد عضویت‌های صفر و نرخ عقب‌گرد اندازه‌گیری شده‌اند. این گروه‌بندی اثر علّی هریک را جداگانه تخمین نمی‌زند.
-
-در تست روزانه، افزایش خطا هم در ۱۶۹ پنجره‌ای دیده شد که هر دو مدل قاعده داشتند و هم در چهار پنجره‌ای که فقط مدل داده‌محور عقب‌گرد کرد. تنها یک مقدار داخل بازه همهٔ عضویت‌ها را صفر کرد. بنابراین افت همراه با تغییر قواعد و پوشش مشاهده شد.
-
-شکل~\ref{fig:daily:pred} بار واقعی و پیش‌بینی مدل منتخب در تست را نشان می‌دهد.
-\begin{figure}[!htbp]\centering
-\includegraphics[width=.94\linewidth]{figures/daily_predictions.png}
-\caption{بار واقعی و پیش‌بینی مدل منتخب در تست}\label{fig:daily:pred}\end{figure}
-
-شکل~\ref{fig:daily:grid} نقشهٔ خطای شبکه و انتخاب اعتبارسنجی با کادر قرمز را نشان می‌دهد.
-\begin{figure}[!htbp]\centering
-\includegraphics[width=.94\linewidth]{figures/daily_grid.png}
-\caption{نقشهٔ خطای شبکه و انتخاب اعتبارسنجی با کادر قرمز}\label{fig:daily:grid}\end{figure}
-
-شکل~\ref{fig:daily:mf} توابع عضویت مدل منتخب پس از برازش مجدد را نشان می‌دهد.
-\begin{figure}[!htbp]\centering
-\includegraphics[width=.94\linewidth]{figures/daily_membership.png}
-\caption{توابع عضویت مدل منتخب پس از برازش مجدد}\label{fig:daily:mf}\end{figure}
-
-\clearpage
+مثلاً خطای آزمون پایهٔ روزانه با انتخاب اعتبارسنجی ۵۴۷٫۱۲ مگاوات است. عدد ۴۴۸٫۷۵ مگاوات مربوط به مرتبهٔ ۱۰ و پنج مرکز است که با نگاه به خود آزمون پیدا می‌شود.

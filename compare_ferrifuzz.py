@@ -177,7 +177,7 @@ def report_section(groups, persian, *, native=False):
         r"و بر روی زمان‌های هدف مشترک با تاریخچهٔ واقعی پیش‌بینی یک‌گام‌جلو دادند. "
         r"یادگیری قواعد و پیش‌بینی \en{FerriFuzz 0.2.1} طبق روش خود کتابخانه انجام شدند.",
     ] if persian else [
-        r"\clearpage\section{Matched comparison with FerriFuzz}",
+        r"\clearpage\section{FerriFuzz with shared labels and centers}",
         r"Both models use the selected project's order, partition count, centers, "
         r"widths and fuzzy labels. Fits use the official training data. One-step forecasts "
         r"use observed histories and identical test timestamps. FerriFuzz 0.2.1 learns "
@@ -192,7 +192,7 @@ def report_section(groups, persian, *, native=False):
             r"برازش روی کل آموزش رسمی، روی همان زمان‌های تست با مدل دستی منتخب پروژه "
             r"مقایسه شد.",
         ] if persian else [
-            r"\clearpage\subsection{Best native FerriFuzz configuration in the search grid}",
+            r"\clearpage\subsection{FerriFuzz with its own validation search}",
             r"For each resolution, FerriFuzz 0.2.1 searched 42 configurations using "
             r"Equal-Width partitions and fixed-width triangular membership functions. "
             r"The lowest validation RMSE selected the winner. After refitting on all "
@@ -205,23 +205,29 @@ def report_section(groups, persian, *, native=False):
         title = {"hourly": "ساعتی", "daily": "روزانه"}[res] if persian else res.title()
         tag = f"tab:ferrifuzz:{'native' if native else 'matched'}:{res}"
         caption = f"مقایسهٔ مدل‌ها روی تست {title}" if persian else f"{title} test comparison"
+        if persian:
+            caption += " با تنظیم مستقل" if native else " با برچسب‌های یکسان"
+            caption += " و تابع مثلثی"
+        else:
+            caption += " with independent tuning" if native else " with identical labels"
+            caption += " and triangular membership"
         lines += [
             (rf"جدول~\ref{{{tag}}} مقایسهٔ تست {title} را نشان می‌دهد." if persian
              else rf"Table~\ref{{{tag}}} compares the {res} test scores."),
             r"\begin{resulttable}", rf"\caption{{{caption}}}\label{{{tag}}}\par\smallskip",
             r"\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}",
-            r"\begin{tabular}{@{}lcccccccccc@{}}\toprule",
-            " & ".join((["مدل", "افراز", "شکل", "پهنای مثلث"] if persian
-                        else ["Model", "Partition", "Shape", "Triangle width"])
-                       + [en(x) for x in ("k", "n", "R2", "RMSE", "MAE", "MAPE", "FB")]) + r"\\\midrule",
+            r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}\toprule",
+            " & ".join((["مدل", "افراز", "پهنا"] if persian
+                        else ["Model", "Partition", "Width"])
+                       + [en(x) for x in ("k", "n", "$R^2$", "RMSE", "MAE", r"MAPE (\%)", r"FB (\%)")]) + r"\\\midrule",
         ]
         for row in (project, library):
             name = ("مدل پروژه" if persian else "Project") if row is project else en("FerriFuzz")
-            model = [name, en(row["partition"]), en(row["shape"]), en(row["width"])]
+            model = [name, en(row["partition"]), en(row["width"])]
             values = [str(row["k"]), str(row["n"]), f'{row["R2"]:.4f}']
             values += [f"{row[key]:.2f}" for key in ("RMSE", "MAE", "MAPE", "fallback_pct")]
             lines.append(" & ".join([*model, *map(en, values)]) + r"\\")
-        lines += [r"\bottomrule\end{tabular}\end{resulttable}"]
+        lines += [r"\bottomrule\end{tabular*}\end{resulttable}"]
         if native:
             p_val = en(f'{project["validation_RMSE"]:.2f}')
             f_val = en(f'{library["validation_RMSE"]:.2f}')
@@ -254,7 +260,7 @@ def report_section(groups, persian, *, native=False):
                 lines.append("The ranking differed for " + ", ".join(other) + ".")
             if fallback_diff * delta < 0:
                 direction_en = "lower" if fallback_diff < 0 else "higher"
-                lines.append(f"Its missing-rule rate was {abs(fallback_diff):.2f} percentage "
+                lines.append(f"The FerriFuzz missing-rule rate was {abs(fallback_diff):.2f} percentage "
                              f"points {direction_en}.")
     if native:
         lines.append(
