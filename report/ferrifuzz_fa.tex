@@ -1,99 +1,103 @@
-\clearpage\section{مقایسهٔ هم‌شرط با \en{FerriFuzz}}
+\clearpage\section{مقایسهٔ هم‌رفتار پروژه و \en{FerriFuzz}}
 
-هر دو مدل از مرتبه، تعداد مجموعه، مرکزها، پهناها و برچسب‌های یکسان مدل منتخب پروژه استفاده می‌کنند. مدل‌ها روی آموزش رسمی برازش شدند و بر روی زمان‌های هدف مشترک با تاریخچهٔ واقعی پیش‌بینی یک‌گام‌جلو دادند. یادگیری قواعد و پیش‌بینی \en{FerriFuzz 0.2.1} طبق روش خود کتابخانه انجام شدند.
+برای هر سری، مدل منتخب پروژه و نسخهٔ \en{FerriFuzz} تنظیمات، دامنه، مرکزها، پهنا و پنجره‌های ورودی یکسانی داشتند. نسخهٔ مقایسه از کتابخانه برای ارزیابی توابع عضویت مثلثی و گروه‌بندی قواعد (\en{FLRG}) استفاده کرد. شمارش فراوانی، میانگین‌گیری وزنی و عقب‌گرد طبق الگوریتم پروژه اجرا شدند.
 
-جدول~\ref{tab:ferrifuzz:matched:hourly} مقایسهٔ تست ساعتی را نشان می‌دهد.
+جدول~\ref{tab:parity} خطاها و اختلاف پیش‌بینی را به مگاوات نشان می‌دهد.
 
-\begin{resulttable}
+\begin{resulttable}\caption{مقایسهٔ سطربه‌سطر روی آزمون رسمی}\label{tab:parity}\par\smallskip
 
-\caption{مقایسهٔ مدل‌ها روی تست ساعتی با برچسب‌های یکسان و تابع مثلثی}\label{tab:ferrifuzz:matched:hourly}\par\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
 
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+سری & تعداد آزمون & خطای پروژه & خطای کتابخانه & بیشترین اختلاف\\\midrule
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}\toprule
+ساعتی & \en{4344} & \en{187.82} & \en{187.82} & \en{0.00}\\
 
-مدل & افراز & پهنا & \en{k} & \en{n} & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
-
-مدل پروژه & \en{K-Means} & \en{Fixed} & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
-
-\en{FerriFuzz} & \en{K-Means} & \en{Fixed} & \en{5} & \en{30} & \en{0.9720} & \en{233.84} & \en{163.72} & \en{2.27} & \en{19.94}\\
+روزانه & \en{181} & \en{556.06} & \en{556.06} & \en{0.00}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
-\en{RMSE} مدل \en{FerriFuzz} به اندازهٔ \en{46.02} مگاوات (\en{24.50} درصد) از مدل پروژه بیشتر بود.
+در هر دو سری، تعداد اختلاف برچسب‌های آموزش و آزمون، مرتبهٔ قاعدهٔ استفاده‌شده و پیش‌بینی برابر صفر بود. در این دو تنظیم، استفاده از اجزای کتابخانه نتیجهٔ پیش‌بینی را تغییر نداد. پیش‌بینی‌های سطربه‌سطر در \en{results/ferrifuzz\_parity} قرار دارند.
 
-جدول~\ref{tab:ferrifuzz:matched:daily} مقایسهٔ تست روزانه را نشان می‌دهد.
+\subsection{انتخاب مستقل پیکربندی}
 
-\begin{resulttable}
+ترتیب انتخاب مانند پروژه است. ابتدا ۴۲ ترکیب پایه، سپس چهار افراز، چهار شکل و دو پهنای مثلث با تنظیم پایه بررسی شدند. گزینه‌های منتخب اعتبارسنجی ترکیب و ۴۲ ترکیب دوباره بررسی شدند. انتخاب نهایی بین پایه و ترکیب بر اساس اعتبارسنجی بود. افراز و پهنا با کد مشترک و عضویت و گروه‌بندی قواعد با کتابخانه انجام شدند. وزن‌دهی و عقب‌گرد یکسان بود.
 
-\caption{مقایسهٔ مدل‌ها روی تست روزانه با برچسب‌های یکسان و تابع مثلثی}\label{tab:ferrifuzz:matched:daily}\par\smallskip
+جدول~\ref{tab:ff-tuned-hourly} گزینهٔ منتخب هر مرحله را نشان می‌دهد.
 
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{resulttable}\caption{انتخاب‌های اعتبارسنجی ساعتی و خطا به مگاوات}\label{tab:ff-tuned-hourly}\par\smallskip
 
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}\toprule
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}\toprule
 
-مدل & افراز & پهنا & \en{k} & \en{n} & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+مرحله & افراز & شکل & پهنا & \en{k} & \en{n} & \en{RMSE}\\\midrule
 
-مدل پروژه & \en{Equal-Width} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+پایه & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{209.66}\\
 
-\en{FerriFuzz} & \en{Equal-Width} & \en{Data-based} & \en{3} & \en{10} & \en{0.6468} & \en{582.32} & \en{423.85} & \en{5.99} & \en{4.97}\\
+افراز & \en{K-Means} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{207.98}\\
 
-\bottomrule\end{tabular*}\end{resulttable}
+شکل & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{209.66}\\
 
-\en{RMSE} مدل \en{FerriFuzz} به اندازهٔ \en{26.26} مگاوات (\en{4.72} درصد) از مدل پروژه بیشتر بود.
+پهنا & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{209.66}\\
 
-\en{RMSE} و \en{MAE} بر حسب مگاوات و \en{MAPE} و \en{FB} به درصد هستند. \en{FB} نبود قاعده در مرتبهٔ اصلی را می‌شمارد. مدل پروژه میانگین مراکز با وزن فراوانی و عقب‌گرد به مراتب پایین‌تر دارد. کتابخانه میانگین بدون وزنِ پیامدهای متمایز را می‌گیرد و در نبود قاعده مستقیم مرکز آخرین برچسب را برمی‌گرداند. پنجره‌های بدون قاعده برای هر دو مدل دقیقاً یکسان بودند. این مقایسه اثر مشترک وزن‌دهی مراکز و روش عقب‌گرد را نشان می‌دهد.
+ترکیب & \en{K-Means} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{207.98}\\
 
-\clearpage\subsection{بهترین تنظیم بومی \en{FerriFuzz} در شبکهٔ آزمایش}
+بازتنظیم & \en{K-Means} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{207.98}\\
 
-برای هر سری، \en{FerriFuzz 0.2.1} با افراز \en{Equal-Width} و توابع عضویت مثلثی با پهنای ثابت روی ۴۲ ترکیب تنظیم شد. کمترین \en{RMSE} اعتبارسنجی برنده را تعیین کرد. مدل منتخب کتابخانه پس از برازش روی کل آموزش رسمی، روی همان زمان‌های تست با مدل دستی منتخب پروژه مقایسه شد.
-
-جدول~\ref{tab:ferrifuzz:native:hourly} مقایسهٔ تست ساعتی را نشان می‌دهد.
-
-\begin{resulttable}
-
-\caption{مقایسهٔ مدل‌ها روی تست ساعتی با تنظیم مستقل و تابع مثلثی}\label{tab:ferrifuzz:native:hourly}\par\smallskip
-
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
-
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}\toprule
-
-مدل & افراز & پهنا & \en{k} & \en{n} & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
-
-مدل پروژه & \en{K-Means} & \en{Fixed} & \en{5} & \en{30} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
-
-\en{FerriFuzz} & \en{\textbf{Equal-Width}} & \en{Fixed} & \en{\textbf{4}} & \en{30} & \en{0.9777} & \en{208.53} & \en{157.11} & \en{2.19} & \en{3.22}\\
+نهایی & \en{K-Means} & \en{Triangular} & \en{Fixed} & \en{5} & \en{30} & \en{207.98}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
-خطای اعتبارسنجی مدل دستی \en{207.98} و مدل منتخب کتابخانه \en{238.07} مگاوات بود.
+جدول~\ref{tab:ff-final-hourly} دو مدل منتخب مستقل را مقایسه می‌کند.
 
-\en{RMSE} مدل \en{FerriFuzz} به اندازهٔ \en{20.71} مگاوات (\en{11.03} درصد) از مدل پروژه بیشتر بود.
+\begin{resulttable}\caption{نتایج نهایی ساعتی، خطای اعتبارسنجی در کنار معیارهای آزمون}\label{tab:ff-final-hourly}\par\smallskip
 
-نرخ نبود قاعده برای کتابخانه \en{16.71} واحد درصد کمتر بود.
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}\toprule
 
-جدول~\ref{tab:ferrifuzz:native:daily} مقایسهٔ تست روزانه را نشان می‌دهد.
+مدل & \en{k} & \en{n} & خطای اعتبارسنجی & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
 
-\begin{resulttable}
+پروژه & \en{5} & \en{30} & \en{207.98} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
 
-\caption{مقایسهٔ مدل‌ها روی تست روزانه با تنظیم مستقل و تابع مثلثی}\label{tab:ferrifuzz:native:daily}\par\smallskip
-
-\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
-
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccccc@{}}\toprule
-
-مدل & افراز & پهنا & \en{k} & \en{n} & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
-
-مدل پروژه & \en{Equal-Width} & \en{Data-based} & \en{3} & \en{10} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
-
-\en{FerriFuzz} & \en{Equal-Width} & \en{\textbf{Fixed}} & \en{3} & \en{10} & \en{0.6595} & \en{571.77} & \en{423.16} & \en{6.00} & \en{4.42}\\
+\en{FerriFuzz} & \en{5} & \en{30} & \en{207.98} & \en{0.9819} & \en{187.82} & \en{133.88} & \en{1.87} & \en{19.94}\\
 
 \bottomrule\end{tabular*}\end{resulttable}
 
-خطای اعتبارسنجی مدل دستی \en{516.88} و مدل منتخب کتابخانه \en{555.87} مگاوات بود.
+هر دو مدل نهایی افراز \en{K-Means}، شکل \en{Triangular} و پهنای \en{Fixed} دارند. اختلاف خطای آزمون \en{0.00} مگاوات است.
 
-\en{RMSE} مدل \en{FerriFuzz} به اندازهٔ \en{15.71} مگاوات (\en{2.83} درصد) از مدل پروژه بیشتر بود.
+جدول~\ref{tab:ff-tuned-daily} گزینهٔ منتخب هر مرحله را نشان می‌دهد.
 
-نرخ نبود قاعده برای کتابخانه \en{0.55} واحد درصد کمتر بود.
+\begin{resulttable}\caption{انتخاب‌های اعتبارسنجی روزانه و خطا به مگاوات}\label{tab:ff-tuned-daily}\par\smallskip
 
-\en{RMSE} و \en{MAE} بر حسب مگاوات و \en{MAPE} و \en{FB} به درصد هستند. این جدول‌ها عملکرد مدل‌های منتخب را با هم مقایسه می‌کنند. در کنار شیوهٔ وزن‌دهی و عقب‌گرد، در سری ساعتی افراز و مرتبه فرق دارند و در سری روزانه پهنای مثلث فرق دارد.
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}\toprule
+
+مرحله & افراز & شکل & پهنا & \en{k} & \en{n} & \en{RMSE}\\\midrule
+
+پایه & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{523.54}\\
+
+افراز & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{523.54}\\
+
+شکل & \en{Equal-Width} & \en{Triangular} & \en{Fixed} & \en{3} & \en{10} & \en{523.54}\\
+
+پهنا & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{516.88}\\
+
+ترکیب & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{516.88}\\
+
+بازتنظیم & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{516.88}\\
+
+نهایی & \en{Equal-Width} & \en{Triangular} & \en{Data-based} & \en{3} & \en{10} & \en{516.88}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+جدول~\ref{tab:ff-final-daily} دو مدل منتخب مستقل را مقایسه می‌کند.
+
+\begin{resulttable}\caption{نتایج نهایی روزانه، خطای اعتبارسنجی در کنار معیارهای آزمون}\label{tab:ff-final-daily}\par\smallskip
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccccc@{}}\toprule
+
+مدل & \en{k} & \en{n} & خطای اعتبارسنجی & \en{$R^2$} & \en{RMSE} & \en{MAE} & \en{MAPE (\%)} & \en{FB (\%)}\\\midrule
+
+پروژه & \en{3} & \en{10} & \en{516.88} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+
+\en{FerriFuzz} & \en{3} & \en{10} & \en{516.88} & \en{0.6779} & \en{556.06} & \en{373.06} & \en{5.31} & \en{4.97}\\
+
+\bottomrule\end{tabular*}\end{resulttable}
+
+هر دو مدل نهایی افراز \en{Equal-Width}، شکل \en{Triangular} و پهنای \en{Data-based} دارند. اختلاف خطای آزمون \en{0.00} مگاوات است.

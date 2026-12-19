@@ -1,0 +1,3 @@
+resolution,k,n,targets,train_label_mismatches,test_label_mismatches,order_mismatches,prediction_mismatches,max_difference_MW,project_RMSE,ferrifuzz_RMSE
+hourly,5,30,4344,0,0,0,0,0.0,187.81513055649157,187.81513055649157
+daily,3,10,181,0,0,0,0,0.0,556.0575117717189,556.0575117717189

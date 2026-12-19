@@ -32,7 +32,7 @@ latexmk -xelatex -cd report/english.tex
 python make_submission.py
 ~~~
 
-The FerriFuzz install and comparison are needed to regenerate the benchmark.
+The supplementary benchmark uses FerriFuzz 0.2.1 for triangular membership and fuzzy rule groups (FLRG). Both implementations use the selected Project settings, frequency-weighted forecasts and suffix backoff.
 Both PDFs can also be compiled directly from the checked-in LaTeX and figures.
 
 For a single invocation that freezes both series before evaluating either test:
@@ -49,7 +49,7 @@ The grids, seed, order of methods, and tie-breaking are specified in fts_experim
 - results/hourly/ and results/daily/: full experiment CSVs, three- and six-row
   summaries per split, frozen selection, width and membership diagnostics,
   selected rules and test forecasts.
-- results/ferrifuzz/: the native FerriFuzz validation search and test scores,
+- results/ferrifuzz_parity/: the identical-settings comparison and point-by-point forecasts,
   plus the comparison with the project's order, partition and fuzzy labels matched.
 - report/main.tex: Persian report. Generated tables and figures are stored
   under report/generated/ and report/figures/.
